@@ -7,12 +7,14 @@
  * Skills (with dark pill badges and + More expander),
  * Experience (Product Designer, Lead UX/UI Designer, Senior Product Designer, Co-Founder),
  * Frequently Asked Questions (with expandable clean chevrons),
- * interactive project calculator, proposal workflow, blog essays, and "Start a Project" modal.
+ * Blog Section (with 3 thumbnail rows matching screenshot and "View More"),
+ * Dark Starfield Cosmos Footer ("Upgrade your Web presence with Framer", "Book a discovery call",
+ * avatar + "Get in contact with template creator", Nicey © 2025 copyright and social links),
+ * interactive project calculator, proposal workflow, and "Start a Project" modal.
  */
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import FramerBadge from "@/components/FramerBadge";
 
@@ -354,6 +356,67 @@ const FAQS_DATA: FAQItem[] = [
   },
 ];
 
+/* --- Blog Articles Matching User Screenshot (media_1795862045653_45754785.png) --- */
+interface BlogPost {
+  id: string;
+  date: string;
+  title: string;
+  image: string;
+  readTime: string;
+  excerpt: string;
+}
+
+const BLOG_ARTICLES: BlogPost[] = [
+  {
+    id: "usertesting",
+    date: "Sep 5, 2023",
+    title: "The Importance of User Testing in Product Development",
+    image: "/images/developers/athos/blog/hq_blog-usertesting.jpg",
+    readTime: "5 min read",
+    excerpt:
+      "Why early usability testing prevents costly engineering rework and guarantees user adoption before production launch.",
+  },
+  {
+    id: "trends",
+    date: "Sep 4, 2023",
+    title: "UX/UI Trends to Watch for in 2023",
+    image: "/images/developers/athos/blog/hq_blog-trends.jpg",
+    readTime: "7 min read",
+    excerpt:
+      "Exploring kinetic typography, micro-interactions, dark aesthetic canvases, and autonomous agent workflows.",
+  },
+  {
+    id: "accessibility",
+    date: "Sep 3, 2023",
+    title: "Creating Accessible Websites: A Guide for Designers",
+    image: "/images/developers/athos/blog/hq_blog-accessibility.jpg",
+    readTime: "6 min read",
+    excerpt:
+      "Practical color contrast guidelines, keyboard accessibility, and screen reader semantic foundations for modern digital products.",
+  },
+];
+
+const MORE_BLOG_ARTICLES: BlogPost[] = [
+  {
+    id: "design-systems",
+    date: "Aug 29, 2023",
+    title: "Tokenized Design Systems from Figma to Production Code",
+    image: "/images/developers/athos/cards/case-saas.jpg",
+    readTime: "8 min read",
+    excerpt:
+      "How to build frictionless handoff pipelines using design tokens, Tailwind CSS, and automated Figma variables.",
+  },
+  {
+    id: "framer-speed",
+    date: "Aug 22, 2023",
+    title: "Why High-Growth Startups Ship on Framer Instead of Custom Web Stacks",
+    image: "/images/developers/athos/cards/case-ecommerce.jpg",
+    readTime: "4 min read",
+    excerpt:
+      "Analyzing how early-stage venture founders iterate 5x faster with native Framer hosting, visual CMS, and instant SEO.",
+  },
+];
+
 /* --- Calculator Scope Options --- */
 interface ScopeAddon {
   id: string;
@@ -400,6 +463,8 @@ export default function DeveloperTemplateFourShowcase() {
   const [marqueeSpeed, setMarqueeSpeed] = useState<"normal" | "fast" | "paused">("normal");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showMoreSkills, setShowMoreSkills] = useState(false);
+  const [showMoreArticles, setShowMoreArticles] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState<BlogPost | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<StackedCard | null>(null);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["framer", "motion"]);
@@ -533,12 +598,12 @@ export default function DeveloperTemplateFourShowcase() {
               FAQ
             </button>
             <button
-              onClick={() => scrollToSection("proposal")}
+              onClick={() => scrollToSection("blog-section")}
               className={`hover:text-neutral-950 transition-colors cursor-pointer ${
-                activeTab === "proposal" ? "text-neutral-950 font-semibold" : ""
+                activeTab === "blog-section" ? "text-neutral-950 font-semibold" : ""
               }`}
             >
-              Proposal
+              Blog
             </button>
             <button
               onClick={() => scrollToSection("calculator")}
@@ -1088,117 +1153,240 @@ export default function DeveloperTemplateFourShowcase() {
         </section>
 
         {/* ================================================================ */}
-        {/* BLOG / THOUGHTS SECTION */}
+        {/* BLOG SECTION MATCHING REFERENCE SCREENSHOT (media_1795862045653_45754785.png) */}
         {/* ================================================================ */}
-        <section id="blog" className="py-20 border-t border-neutral-200/70">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                Insights & Writing
-              </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-neutral-950">
-                Thoughts for founders
-              </h2>
-            </div>
-            <Link
-              href="#calculator"
-              className="mt-3 sm:mt-0 text-sm font-semibold text-neutral-900 hover:text-indigo-600 transition-colors"
-            >
-              Browse all essays →
-            </Link>
-          </div>
+        <section id="blog-section" className="py-24 border-t border-neutral-200/70 max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-normal text-neutral-800 tracking-tight mb-10">
+            Blog
+          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Why Founders Fail the First 5-Second Test",
-                tag: "Conversion",
-                date: "Nov 2026",
-                readTime: "4 min read",
-                excerpt: "Most landing pages describe the product instead of the founder outcome. Here is how to fix the hero fold.",
-              },
-              {
-                title: "Framer vs. Custom Code: When to Choose Which",
-                tag: "Engineering",
-                date: "Oct 2026",
-                readTime: "6 min read",
-                excerpt: "A practical guide for technical founders balancing iteration speed with backend integrations.",
-              },
-              {
-                title: "The Anatomy of a $10M ARR SaaS Landing Page",
-                tag: "Design System",
-                date: "Sep 2026",
-                readTime: "8 min read",
-                excerpt: "Analyzing the visual hierarchy, social proof placements, and pricing tables of modern unicorn sites.",
-              },
-            ].map((post, i) => (
+          <div className="border-t border-neutral-200/90 divide-y divide-neutral-200/90">
+            {BLOG_ARTICLES.map((article) => (
               <div
-                key={i}
-                className="p-6 rounded-3xl bg-white border border-neutral-200/80 shadow-2xs hover:shadow-md hover:border-neutral-300 transition-all flex flex-col justify-between"
+                key={article.id}
+                onClick={() => setSelectedArticle(article)}
+                className="py-6 sm:py-7 flex items-center gap-6 sm:gap-8 group cursor-pointer transition-colors"
               >
-                <div>
-                  <div className="flex items-center gap-2 text-xs text-neutral-400 mb-3">
-                    <span className="px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 font-medium">
-                      {post.tag}
-                    </span>
-                    <span>·</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <h3 className="font-semibold text-lg text-neutral-900 leading-snug hover:text-indigo-600 transition-colors cursor-pointer">
-                    {post.title}
-                  </h3>
-                  <p className="mt-3 text-xs text-neutral-500 leading-relaxed">{post.excerpt}</p>
+                {/* Artwork Thumbnail */}
+                <div className="relative w-28 sm:w-36 h-20 sm:h-24 rounded-xl overflow-hidden shrink-0 shadow-2xs bg-neutral-100">
+                  <Image
+                    src={article.image}
+                    alt={article.title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
-                <div className="mt-6 text-xs text-neutral-400 font-medium">{post.date}</div>
+
+                {/* Date & Title */}
+                <div className="flex flex-col justify-center">
+                  <span className="text-xs sm:text-sm text-neutral-400 font-normal">
+                    {article.date}
+                  </span>
+                  <h3 className="text-lg sm:text-2xl font-normal text-neutral-600 group-hover:text-neutral-950 transition-colors mt-1 leading-snug">
+                    {article.title}
+                  </h3>
+                </div>
               </div>
             ))}
+
+            {showMoreArticles &&
+              MORE_BLOG_ARTICLES.map((article) => (
+                <div
+                  key={article.id}
+                  onClick={() => setSelectedArticle(article)}
+                  className="py-6 sm:py-7 flex items-center gap-6 sm:gap-8 group cursor-pointer transition-colors animate-in fade-in duration-300"
+                >
+                  <div className="relative w-28 sm:w-36 h-20 sm:h-24 rounded-xl overflow-hidden shrink-0 shadow-2xs bg-neutral-100">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <span className="text-xs sm:text-sm text-neutral-400 font-normal">
+                      {article.date}
+                    </span>
+                    <h3 className="text-lg sm:text-2xl font-normal text-neutral-600 group-hover:text-neutral-950 transition-colors mt-1 leading-snug">
+                      {article.title}
+                    </h3>
+                  </div>
+                </div>
+              ))}
+          </div>
+
+          {/* View More Pill Button Matching Screenshot */}
+          <div className="mt-12 flex justify-center">
+            <button
+              onClick={() => setShowMoreArticles(!showMoreArticles)}
+              className="px-6 py-2.5 rounded-full border border-neutral-200/90 bg-white text-xs sm:text-sm font-medium text-neutral-700 hover:border-neutral-400 hover:text-neutral-950 hover:shadow-xs transition-all cursor-pointer shadow-2xs"
+            >
+              {showMoreArticles ? "View Less" : "View More"}
+            </button>
           </div>
         </section>
+      </div>
 
-        {/* ================================================================ */}
-        {/* ATHOS MINIMALIST FOOTER */}
-        {/* ================================================================ */}
-        <footer className="mt-20 py-12 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-neutral-500">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold text-neutral-900">Athos</span>
-            <span>· Design Partner for Founders</span>
-            <span>· © {new Date().getFullYear()}</span>
+      {/* ================================================================ */}
+      {/* DARK COSMOS STARFIELD FOOTER (MATCHING USER SCREENSHOT) */}
+      {/* ================================================================ */}
+      <footer className="mt-28 w-full bg-[#0a0c0a] text-white pt-24 pb-16 px-6 sm:px-12 lg:px-20 relative overflow-hidden">
+        {/* Starfield Ambient Speckles & Subtle Glow */}
+        <div className="absolute inset-0 pointer-events-none">
+          {/* Subtle Star Dots */}
+          <div className="absolute top-12 left-1/4 w-1 h-1 bg-white rounded-full opacity-80" />
+          <div className="absolute top-20 right-1/3 w-1.5 h-1.5 bg-white/70 rounded-full" />
+          <div className="absolute top-44 left-1/2 w-1 h-1 bg-white/60 rounded-full" />
+          <div className="absolute bottom-28 left-1/5 w-1 h-1 bg-white/50 rounded-full" />
+          <div className="absolute top-1/3 right-1/4 w-1 h-1 bg-white/80 rounded-full" />
+          <div className="absolute bottom-1/3 right-1/5 w-1.5 h-1.5 bg-white/70 rounded-full" />
+          <div className="absolute top-28 left-2/3 w-1 h-1 bg-white/60 rounded-full" />
+          <div className="absolute top-16 right-16 w-1 h-1 bg-white/50 rounded-full" />
+          <div className="absolute bottom-20 left-1/3 w-1.5 h-1.5 bg-white/60 rounded-full" />
+
+          {/* Soft Deep Cosmos Radial Gradient Glow */}
+          <div className="absolute top-0 right-1/4 w-[500px] h-[500px] rounded-full bg-emerald-950/20 blur-[130px]" />
+          <div className="absolute bottom-0 left-1/4 w-[600px] h-[400px] rounded-full bg-neutral-900/40 blur-[140px]" />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto">
+          {/* Headline Matching Screenshot: Upgrade your Web presence with Framer */}
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-white leading-[1.15] max-w-xl">
+            Upgrade your Web
+            <br />
+            presence with Framer
+          </h2>
+
+          {/* Action CTA Button Matching Screenshot */}
+          <div className="mt-8">
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="px-7 py-3.5 rounded-full bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-100 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+            >
+              Book a discovery call
+            </button>
           </div>
 
-          <div className="flex items-center gap-6">
+          {/* Creator Contact Row Matching Screenshot */}
+          <div
+            onClick={() => setIsModalOpen(true)}
+            className="mt-6 flex items-center gap-2.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer group w-fit select-none"
+          >
+            <div className="relative w-6 h-6 rounded-full overflow-hidden border border-white/30 bg-neutral-800">
+              <Image
+                src="/images/developers/athos/avatar_hq.jpg"
+                alt="Template Creator"
+                fill
+                className="object-cover object-center"
+              />
+            </div>
+            <span className="group-hover:underline">Get in contact with template creator</span>
+          </div>
+
+          {/* Bottom Copyright & Social Links Row Matching Screenshot */}
+          <div className="mt-28 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
             <button
               onClick={() => scrollToSection("home")}
-              className="hover:text-neutral-950 transition-colors cursor-pointer"
+              className="hover:text-white transition-colors underline decoration-neutral-500 hover:decoration-white cursor-pointer"
             >
-              Back to Top ↑
+              Nicey © 2025. Designed by Goran Babarogic
             </button>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-950 transition-colors"
-            >
-              X (Twitter)
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-950 transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://dribbble.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-950 transition-colors"
-            >
-              Dribbble
-            </a>
+
+            <div className="flex items-center gap-6 text-white font-medium">
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neutral-300 transition-colors"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neutral-300 transition-colors"
+              >
+                Instagram
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neutral-300 transition-colors"
+              >
+                Twitter
+              </a>
+              <a
+                href="mailto:hello@goranbabarogic.com"
+                className="hover:text-neutral-300 transition-colors"
+              >
+                Mail
+              </a>
+            </div>
           </div>
-        </footer>
-      </div>
+        </div>
+      </footer>
+
+      {/* ================================================================ */}
+      {/* ARTICLE READER MODAL */}
+      {/* ================================================================ */}
+      {selectedArticle && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border border-neutral-200 relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+            <button
+              onClick={() => setSelectedArticle(null)}
+              className="absolute top-6 right-6 text-neutral-400 hover:text-neutral-900 text-2xl font-bold cursor-pointer"
+            >
+              ×
+            </button>
+
+            <div className="text-xs text-neutral-400 font-medium mb-2">
+              {selectedArticle.date} · {selectedArticle.readTime}
+            </div>
+
+            <h3 className="text-2xl font-semibold text-neutral-900 leading-tight">
+              {selectedArticle.title}
+            </h3>
+
+            <div className="mt-5 relative w-full h-56 rounded-2xl overflow-hidden shadow-xs bg-neutral-100">
+              <Image
+                src={selectedArticle.image}
+                alt={selectedArticle.title}
+                fill
+                className="object-cover object-center"
+              />
+            </div>
+
+            <p className="mt-5 text-sm text-neutral-600 leading-relaxed">
+              {selectedArticle.excerpt}
+            </p>
+
+            <p className="mt-3 text-sm text-neutral-600 leading-relaxed">
+              Whether designing enterprise design systems or consumer mobile applications, aligning stakeholder priorities with real user behavioral analytics is essential for continuous retention and product value.
+            </p>
+
+            <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-between">
+              <button
+                onClick={() => setSelectedArticle(null)}
+                className="px-5 py-2.5 rounded-full border border-neutral-200 text-neutral-600 text-xs font-semibold hover:border-neutral-400 cursor-pointer"
+              >
+                Close Article
+              </button>
+              <button
+                onClick={() => {
+                  setSelectedArticle(null);
+                  setIsModalOpen(true);
+                }}
+                className="px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
+              >
+                Book Discovery Call →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ================================================================ */}
       {/* CASE STUDY DETAILS MODAL */}
