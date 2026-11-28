@@ -3,8 +3,11 @@
 /**
  * Developer & IT Template #4 — Athos (Design Partner for Founders)
  * Framer Pro Expert Portfolio Showcase with moving tech stack marquee,
- * interactive project calculator, founder case studies, experience timeline,
- * articles, FAQ accordions, and "Start a Project" modal.
+ * Vertical Scrolling Stacking Cards Section,
+ * Skills (with dark pill badges and + More expander),
+ * Experience (Product Designer, Lead UX/UI Designer, Senior Product Designer, Co-Founder),
+ * Frequently Asked Questions (with expandable clean chevrons),
+ * interactive project calculator, proposal workflow, blog essays, and "Start a Project" modal.
  */
 
 import React, { useState } from "react";
@@ -175,101 +178,179 @@ const TECH_STACK_ITEMS: TechItem[] = [
   { id: "ts-1", name: "TypeScript", category: "Type Safety", component: <TypeScriptIcon /> },
 ];
 
-/* --- Case Studies Data --- */
-interface CaseStudy {
+/* --- Vertical Scrolling Cards Dataset Matching Reference Image --- */
+interface StackedCard {
   id: string;
-  client: string;
-  role: string;
-  year: string;
-  headline: string;
+  title: string;
   description: string;
-  metrics: string;
+  category: string;
+  year: string;
+  image: string;
+  engagement: string;
+  satisfaction: string;
+  background: string;
   tags: string[];
-  accentColor: string;
+  client: string;
 }
 
-const CASE_STUDIES: CaseStudy[] = [
+const STACKED_CARDS: StackedCard[] = [
   {
-    id: "synthesia",
-    client: "Synthesia OS",
-    role: "Founding Design Partner",
+    id: "saas",
+    title: "SaaS Analytics & Conversion OS",
+    description:
+      "A unified dashboard experience processing millions of real-time events with custom charting, automated workflow alerts, and high-frequency data pipelines.",
+    category: "Analytics Platform",
     year: "2025",
-    headline: "AI video generation platform for high-velocity enterprise teams",
-    description:
-      "Redesigned the core creator canvas, studio editor, and enterprise workspace. Built a unified design system that accelerated sprint velocity by 3x and reduced onboarding drop-off by 42%.",
-    metrics: "+185% Trial-to-Paid · $14M ARR",
+    image: "/images/developers/athos/cards/case-saas.jpg",
+    engagement: "18 min",
+    satisfaction: "4.9*",
+    background: "linear-gradient(135deg, #eaf6ec 0%, #e1f2e4 50%, #d6ebda 100%)",
     tags: ["Product Design", "Design System", "Framer", "Next.js"],
-    accentColor: "from-blue-600 to-indigo-600",
+    client: "HyperScale OS",
   },
   {
-    id: "lumen",
-    client: "Lumen Capital",
-    role: "Brand & Digital Experience Lead",
-    year: "2024",
-    headline: "Minimalist portfolio hub and LP dashboard for early-stage VC",
+    id: "ecommerce",
+    title: "E-commerce Website Redesign",
     description:
-      "Crafted an immersive editorial website with fluid micro-interactions, dark mode transitions, and investor pitch deck presentations built natively in Framer.",
-    metrics: "$450M Fund AUM · 80+ Founder Pitches",
-    tags: ["Web Design", "Framer Development", "Interactive Prototyping"],
-    accentColor: "from-amber-500 to-orange-600",
-  },
-  {
-    id: "veloce",
-    client: "Veloce Cloud",
-    role: "Lead Product Designer",
+      "Reimagining luxury retail commerce with frictionless 1-click checkout, interactive 3D product previews, and dynamic personalization driving global conversions.",
+    category: "Luxury E-commerce",
     year: "2024",
-    headline: "Developer infrastructure platform and high-performance API hub",
-    description:
-      "Structured documentation architecture, interactive API code playbooks, and self-serve deployment pipelines resulting in massive community adoption.",
-    metrics: "40k+ GitHub Stars · 99.99% Reliability",
-    tags: ["DevTools UX", "Information Architecture", "TypeScript"],
-    accentColor: "from-emerald-500 to-teal-600",
+    image: "/images/developers/athos/cards/case-ecommerce.jpg",
+    engagement: "14 min",
+    satisfaction: "4.8*",
+    background: "linear-gradient(135deg, #fbe9d7 0%, #f7ded0 50%, #f2d5c4 100%)",
+    tags: ["E-commerce", "3D Product Viewer", "Framer Motion"],
+    client: "Maison Aurum",
   },
   {
-    id: "arcane",
-    client: "Arcane 3D",
-    role: "Creative Director",
+    id: "streaming",
+    title: "Streaming E-commerce Navigation",
+    description:
+      "With user-centered approach, the goals was to create an intuitive interface for effortless financial management while incorporating gamification.",
+    category: "Streaming & Commerce",
+    year: "2024",
+    image: "/images/developers/athos/cards/case-streaming.jpg",
+    engagement: "12 min",
+    satisfaction: "4.5*",
+    background: "linear-gradient(135deg, #eee6f8 0%, #eae2f5 50%, #dfd3f0 100%)",
+    tags: ["Fintech Gamification", "Streaming UI", "Information Architecture"],
+    client: "StreamFlow Global",
+  },
+  {
+    id: "banking",
+    title: "Enhancing Mobile Banking App Usability",
+    description:
+      "Using a user-focused strategy, the objective was to produce a user-friendly interface for improved financial intelligence in budget planning.",
+    category: "Mobile Banking",
     year: "2023",
-    headline: "Spatial 3D design studio showcase and WebGL interactive portfolio",
+    image: "/images/developers/athos/cards/case-banking.jpg",
+    engagement: "12 min",
+    satisfaction: "4.5*",
+    background: "linear-gradient(135deg, #e0eefa 0%, #dbe9f7 50%, #d0e2f5 100%)",
+    tags: ["Mobile UX", "User Research", "Design Token System"],
+    client: "NovaBank Mobile",
+  },
+  {
+    id: "ai",
+    title: "AI Workflow Automation Studio",
     description:
-      "Partnered with founding creators to build high-converting landing pages featuring Spline 3D embeds, smooth scroll physics, and instant client proposals.",
-    metrics: "Awwwards Site of the Day · +310% Inbound Leads",
-    tags: ["Creative Direction", "Spline 3D", "Framer Motion"],
-    accentColor: "from-purple-500 to-pink-600",
+      "Designing prompt-to-app canvas interfaces that empower non-technical creators to build complex backend integrations and autonomous agent workflows in seconds.",
+    category: "AI Studio",
+    year: "2025",
+    image: "/images/developers/athos/cards/case-ai.jpg",
+    engagement: "16 min",
+    satisfaction: "4.9*",
+    background: "linear-gradient(135deg, #fce5ec 0%, #fae0e9 50%, #f4d4df 100%)",
+    tags: ["AI Canvas", "Agent Orchestration", "Spatial UI"],
+    client: "Synthesia Studio",
   },
 ];
 
-/* --- FAQs Data --- */
+/* --- Skills Data Matching Reference Screenshot --- */
+const SKILLS_DATA = [
+  "UX Design",
+  "UI Design",
+  "Product Design",
+  "Design Systems",
+  "Front-End Development",
+  "Workshops",
+  "Design Sprint",
+  "Interaction Design",
+  "User Testing",
+  "Usability Testing",
+  "UX Research",
+  "Leadership",
+  "Mentoring",
+  "No-Code",
+];
+
+const MORE_SKILLS_DATA = [
+  "Framer",
+  "Next.js",
+  "Design Tokens",
+  "A/B Testing",
+  "Information Architecture",
+  "Mobile UX",
+  "Conversion Rate Optimization",
+  "Tailwind CSS",
+];
+
+/* --- Experience Data Matching Reference Screenshot --- */
+interface ExperienceRow {
+  title: string;
+  company: string;
+  dates: string;
+  description: string;
+}
+
+const EXPERIENCE_DATA: ExperienceRow[] = [
+  {
+    title: "Product Designer",
+    company: "Company",
+    dates: "Jan 2020 - Jan 2023",
+    description: "Led core product UX for developer tools and AI models serving over 2M monthly active developers.",
+  },
+  {
+    title: "Lead UX/UI Designer",
+    company: "Company",
+    dates: "Jan 2018 - Jan 2020",
+    description: "Built tokenized design systems across web and mobile that reduced engineer UI churn by 60%.",
+  },
+  {
+    title: "Senior Product Designer",
+    company: "Company",
+    dates: "Jun 2016 - Present",
+    description: "Partnering with early-stage founders to design and ship high-converting Framer and Next.js applications.",
+  },
+  {
+    title: "Co-Founder",
+    company: "Company",
+    dates: "Jan 2011 - Jun 2015",
+    description: "Founded and scaled a creative digital studio partnering with 40+ global venture-backed startups.",
+  },
+];
+
+/* --- Frequently Asked Questions Matching Reference Screenshot --- */
 interface FAQItem {
   question: string;
   answer: string;
 }
 
-const FAQS: FAQItem[] = [
+const FAQS_DATA: FAQItem[] = [
   {
-    question: "What does working with a Design Partner look like?",
+    question: "What is your design process?",
     answer:
-      "Unlike traditional agencies with account managers and handoff delays, you collaborate directly with a senior specialist who designs, prototypes, and builds your product with founder speed. Fast feedback, daily Loom videos, and clean Figma/Framer files ready to ship.",
+      "My design process is iterative and user-centered, divided into 4 key phases: 1) Discovery & Research to understand business goals and user friction points; 2) Wireframing & Information Architecture to map intuitive user journeys; 3) High-Fidelity UI & Interactive Prototyping in Figma/Framer; and 4) Usability Testing, developer handover, and design system tokenization.",
   },
   {
-    question: "How fast do projects typically take to deliver?",
+    question: "What tools and software do you use for UX design?",
     answer:
-      "Most core landing pages and MVP design scopes take between 1 to 2 weeks. Full redesigns and multi-page web applications with complete design systems typically take 3 to 4 weeks. Rush turnarounds are also available for YC demo days and fundraising launches.",
+      "My primary toolkit includes Figma for UI/UX design and design systems, Framer for interactive production sites and micro-interactions, Notion for product specs and research documentation, Loom for asynchronous client alignment, and VWO / PostHog for data-driven usability experiments.",
   },
   {
-    question: "Do you also build the website or just provide Figma files?",
+    question: "How do you measure the success of your UX designs?",
     answer:
-      "Both! I provide clean, organized Figma design files as well as production-ready Framer or Next.js implementations with responsive breakpoints, animations, CMS integration, and SEO optimization.",
-  },
-  {
-    question: "What is your pricing model?",
-    answer:
-      "I work primarily on flat, transparent project sprints with zero surprises. You can use the interactive Project Calculator below to get an instant scope and investment estimate tailored to your exact needs.",
-  },
-  {
-    question: "How do we get started?",
-    answer:
-      "Click 'Start a Project' or submit your project details in the form. I'll review your scope and follow up within 24 hours with a Loom walkthrough and proposal breakdown.",
+      "Success is measured through both quantitative metrics (conversion rates, task completion time, onboarding drop-off, NPS/CSAT) and qualitative insights (direct user feedback, session recordings, and reduced support tickets). Great UX directly drives product adoption and recurring revenue.",
   },
 ];
 
@@ -318,7 +399,9 @@ export default function DeveloperTemplateFourShowcase() {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
   const [marqueeSpeed, setMarqueeSpeed] = useState<"normal" | "fast" | "paused">("normal");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [showMoreSkills, setShowMoreSkills] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<StackedCard | null>(null);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["framer", "motion"]);
   const [selectedPageOption, setSelectedPageOption] = useState<"landing" | "mvp" | "full">("landing");
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -386,7 +469,6 @@ export default function DeveloperTemplateFourShowcase() {
             aria-label="Athos Design Home"
           >
             <div className="relative w-8 h-8 flex items-center justify-center">
-              {/* Fallback to high-res SVG gradient logo or cropped png */}
               <svg viewBox="0 0 32 32" className="w-8 h-8 drop-shadow-xs">
                 <defs>
                   <linearGradient id="athosLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -420,39 +502,39 @@ export default function DeveloperTemplateFourShowcase() {
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600">
             <button
               onClick={() => scrollToSection("case-studies")}
-              className={`hover:text-neutral-950 transition-colors ${
+              className={`hover:text-neutral-950 transition-colors cursor-pointer ${
                 activeTab === "case-studies" ? "text-neutral-950 font-semibold" : ""
               }`}
             >
               Case Studies
             </button>
             <button
-              onClick={() => scrollToSection("experience")}
-              className={`hover:text-neutral-950 transition-colors ${
-                activeTab === "experience" ? "text-neutral-950 font-semibold" : ""
+              onClick={() => scrollToSection("skills-section")}
+              className={`hover:text-neutral-950 transition-colors cursor-pointer ${
+                activeTab === "skills-section" ? "text-neutral-950 font-semibold" : ""
+              }`}
+            >
+              Skills
+            </button>
+            <button
+              onClick={() => scrollToSection("experience-section")}
+              className={`hover:text-neutral-950 transition-colors cursor-pointer ${
+                activeTab === "experience-section" ? "text-neutral-950 font-semibold" : ""
               }`}
             >
               Experience
             </button>
             <button
-              onClick={() => scrollToSection("blog")}
-              className={`hover:text-neutral-950 transition-colors ${
-                activeTab === "blog" ? "text-neutral-950 font-semibold" : ""
-              }`}
-            >
-              Blog
-            </button>
-            <button
-              onClick={() => scrollToSection("faq")}
-              className={`hover:text-neutral-950 transition-colors ${
-                activeTab === "faq" ? "text-neutral-950 font-semibold" : ""
+              onClick={() => scrollToSection("faq-section")}
+              className={`hover:text-neutral-950 transition-colors cursor-pointer ${
+                activeTab === "faq-section" ? "text-neutral-950 font-semibold" : ""
               }`}
             >
               FAQ
             </button>
             <button
               onClick={() => scrollToSection("proposal")}
-              className={`hover:text-neutral-950 transition-colors ${
+              className={`hover:text-neutral-950 transition-colors cursor-pointer ${
                 activeTab === "proposal" ? "text-neutral-950 font-semibold" : ""
               }`}
             >
@@ -460,7 +542,7 @@ export default function DeveloperTemplateFourShowcase() {
             </button>
             <button
               onClick={() => scrollToSection("calculator")}
-              className={`hover:text-neutral-950 transition-colors ${
+              className={`hover:text-neutral-950 transition-colors cursor-pointer ${
                 activeTab === "calculator" ? "text-neutral-950 font-semibold" : ""
               }`}
             >
@@ -471,7 +553,7 @@ export default function DeveloperTemplateFourShowcase() {
           {/* Right Button: Start a Project */}
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-5 py-2.5 rounded-full bg-white border border-neutral-200/90 text-neutral-800 text-sm font-medium hover:border-neutral-400 hover:text-neutral-950 hover:shadow-xs transition-all active:scale-[0.98]"
+            className="px-5 py-2.5 rounded-full bg-white border border-neutral-200/90 text-neutral-800 text-sm font-medium hover:border-neutral-400 hover:text-neutral-950 hover:shadow-xs transition-all active:scale-[0.98] cursor-pointer"
           >
             Start a Project
           </button>
@@ -554,7 +636,7 @@ export default function DeveloperTemplateFourShowcase() {
                       prev === "normal" ? "fast" : prev === "fast" ? "paused" : "normal"
                     )
                   }
-                  className="px-2.5 py-1 rounded-full bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-950 hover:border-neutral-300 text-[11px] font-medium transition-all shadow-2xs"
+                  className="px-2.5 py-1 rounded-full bg-white border border-neutral-200 text-neutral-600 hover:text-neutral-950 hover:border-neutral-300 text-[11px] font-medium transition-all shadow-2xs cursor-pointer"
                   title="Toggle moving marquee motion speed"
                 >
                   {marqueeSpeed === "normal" && "⚡ Normal Speed (1x)"}
@@ -620,65 +702,221 @@ export default function DeveloperTemplateFourShowcase() {
         </section>
 
         {/* ================================================================ */}
-        {/* CASE STUDIES SECTION */}
+        {/* VERTICAL SCROLLING STACKING CARDS SECTION (MATCHING SCREENSHOT) */}
         {/* ================================================================ */}
-        <section id="case-studies" className="py-20 border-t border-neutral-200/70">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <section id="case-studies" className="pt-20 pb-32 border-t border-neutral-200/70">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                Selected Work
+                Selected Case Studies
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950">
-                Products built for scale.
+              <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] text-neutral-950">
+                Crafted for ambitious founders
               </h2>
             </div>
-            <p className="mt-3 md:mt-0 text-sm text-neutral-500 max-w-md">
-              A curated selection of venture-backed startup platforms, design systems, and high-conversion landing sites.
-            </p>
+            <div className="mt-4 md:mt-0 flex items-center gap-2 flex-wrap">
+              <span className="text-xs text-neutral-400 font-medium mr-2">Scroll or jump to card:</span>
+              {STACKED_CARDS.map((card, idx) => (
+                <button
+                  key={card.id}
+                  onClick={() => {
+                    const el = document.getElementById(`card-${card.id}`);
+                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="px-3 py-1 rounded-full bg-white border border-neutral-200/90 text-xs text-neutral-700 font-medium hover:bg-neutral-900 hover:text-white hover:border-neutral-900 transition-all cursor-pointer shadow-2xs"
+                >
+                  {idx + 1}. {card.title.split(" ")[0]}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {CASE_STUDIES.map((project) => (
-              <div
-                key={project.id}
-                className="group relative rounded-3xl bg-white border border-neutral-200/80 p-8 shadow-xs hover:shadow-xl hover:border-neutral-300 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-neutral-400 font-medium">
-                    <span>{project.role}</span>
-                    <span>{project.year}</span>
+          {/* Sticky Stacking Cards Container */}
+          <div className="relative space-y-8 sm:space-y-12 pb-16">
+            {STACKED_CARDS.map((card, idx) => {
+              return (
+                <div
+                  key={card.id}
+                  id={`card-${card.id}`}
+                  className="sticky rounded-[32px] sm:rounded-[40px] p-8 sm:p-12 lg:p-14 shadow-md border border-neutral-900/5 transition-all duration-300 group"
+                  style={{
+                    top: `calc(5.5rem + ${idx * 30}px)`,
+                    zIndex: 10 + idx,
+                    background: card.background,
+                  }}
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    {/* Left Column (Content Matching Screenshot) */}
+                    <div className="lg:col-span-6 flex flex-col justify-between h-full">
+                      <div>
+                        {/* Title Matching Screenshot */}
+                        <h3 className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-tight text-neutral-900 leading-[1.2]">
+                          {card.title}
+                        </h3>
+
+                        {/* Description Matching Screenshot */}
+                        <p className="mt-4 sm:mt-6 text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-lg">
+                          {card.description}
+                        </p>
+                      </div>
+
+                      {/* View Case Study Pill Button Matching Screenshot */}
+                      <div className="mt-8 sm:mt-12">
+                        <button
+                          onClick={() => setSelectedCaseStudy(card)}
+                          className="px-6 py-3.5 rounded-full bg-[#18181b] text-white text-xs sm:text-sm font-semibold hover:bg-neutral-800 transition-all hover:scale-105 active:scale-95 shadow-sm inline-flex items-center gap-2 cursor-pointer"
+                        >
+                          <span>View Case Study</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Right Column (Artwork + Stats Matching Screenshot) */}
+                    <div className="lg:col-span-6 flex flex-col">
+                      {/* 3D Artwork Container */}
+                      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/10] shadow-2xs group-hover:shadow-md transition-shadow bg-neutral-900/5">
+                        <Image
+                          src={card.image}
+                          alt={card.title}
+                          fill
+                          className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                      </div>
+
+                      {/* Metrics Row Matching Reference Screenshot */}
+                      <div className="mt-6 sm:mt-8 grid grid-cols-2 gap-6 pt-2">
+                        <div>
+                          <span className="block text-xs sm:text-sm text-neutral-600 font-normal">
+                            Engagement
+                          </span>
+                          <span className="block text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-neutral-900 mt-1">
+                            {card.engagement}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-xs sm:text-sm text-neutral-600 font-normal">
+                            User Satisfaction
+                          </span>
+                          <span className="block text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-neutral-900 mt-1">
+                            {card.satisfaction}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-
-                  <h3 className="mt-4 text-2xl font-semibold text-neutral-900 group-hover:text-indigo-600 transition-colors">
-                    {project.client}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                    {project.headline}
-                  </p>
-
-                  <p className="mt-4 text-xs text-neutral-500 leading-relaxed">
-                    {project.description}
-                  </p>
                 </div>
+              );
+            })}
+          </div>
+        </section>
 
-                <div className="mt-8 pt-6 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-medium">
-                    {project.metrics}
+        {/* ================================================================ */}
+        {/* SKILLS, EXPERIENCE & FREQUENTLY ASKED QUESTIONS SECTION */}
+        {/* MATCHING USER REFERENCE SCREENSHOT (media_1795862029376_c7af9c28.png) */}
+        {/* ================================================================ */}
+        <section className="py-24 border-t border-neutral-200/70 max-w-4xl mx-auto">
+          {/* 1. Skills Subsection */}
+          <div id="skills-section">
+            <h2 className="text-3xl sm:text-4xl font-normal text-neutral-800 tracking-tight">
+              Skills
+            </h2>
+
+            <div className="mt-6 flex flex-wrap gap-2 sm:gap-2.5 items-center">
+              {SKILLS_DATA.map((skill) => (
+                <span
+                  key={skill}
+                  className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#27272a] text-white text-xs sm:text-sm font-semibold tracking-tight shadow-2xs select-none hover:bg-neutral-800 transition-colors cursor-default"
+                >
+                  {skill}
+                </span>
+              ))}
+
+              {showMoreSkills &&
+                MORE_SKILLS_DATA.map((skill) => (
+                  <span
+                    key={skill}
+                    className="inline-flex items-center px-3.5 py-1.5 rounded-md bg-neutral-900 text-white text-xs sm:text-sm font-semibold tracking-tight shadow-2xs select-none animate-in fade-in zoom-in-95 duration-200 cursor-default"
+                  >
+                    {skill}
                   </span>
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-600 text-[11px] font-medium"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                ))}
+
+              <button
+                onClick={() => setShowMoreSkills(!showMoreSkills)}
+                className="text-xs sm:text-sm text-neutral-500 font-medium hover:text-neutral-900 transition-colors ml-1 cursor-pointer select-none"
+              >
+                {showMoreSkills ? "− Show Less" : "+ More"}
+              </button>
+            </div>
+          </div>
+
+          {/* 2. Experience Subsection Matching Reference Screenshot */}
+          <div id="experience-section" className="mt-24">
+            <h2 className="text-3xl sm:text-4xl font-normal text-neutral-800 tracking-tight mb-8">
+              Experience
+            </h2>
+
+            <div className="border-t border-neutral-300/80">
+              {EXPERIENCE_DATA.map((row, idx) => (
+                <div
+                  key={idx}
+                  className="border-b border-neutral-300/80 py-6 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 group transition-colors cursor-pointer"
+                >
+                  <h3 className="text-2xl sm:text-3xl font-normal text-neutral-500 group-hover:text-neutral-900 transition-colors">
+                    {row.title}
+                  </h3>
+                  <div className="sm:text-right flex flex-col sm:items-end">
+                    <span className="text-xl sm:text-2xl font-normal text-neutral-500 group-hover:text-neutral-900 transition-colors">
+                      {row.company}
+                    </span>
+                    <span className="text-xs sm:text-sm text-neutral-400 font-normal mt-1">
+                      {row.dates}
+                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          {/* 3. Frequently Asked Questions Matching Reference Screenshot */}
+          <div id="faq-section" className="mt-28">
+            <h2 className="text-3xl sm:text-4xl font-normal text-neutral-800 tracking-tight mb-8">
+              Frequently asked questions
+            </h2>
+
+            <div className="border-t border-neutral-200/90">
+              {FAQS_DATA.map((item, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div
+                    key={index}
+                    className="border-b border-neutral-200/90 py-6 group cursor-pointer transition-colors"
+                  >
+                    <div
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className="flex items-center justify-between text-neutral-500 group-hover:text-neutral-900 transition-colors"
+                    >
+                      <span className="text-xl sm:text-2xl font-normal pr-4">
+                        {item.question}
+                      </span>
+                      <span
+                        className={`text-neutral-400 text-lg transition-transform duration-200 group-hover:text-neutral-700 font-mono select-none ${
+                          isOpen ? "rotate-90 text-neutral-900" : ""
+                        }`}
+                      >
+                        &gt;
+                      </span>
+                    </div>
+
+                    {isOpen && (
+                      <div className="text-sm sm:text-base text-neutral-600 leading-relaxed pt-4 pb-2 pr-10 animate-in fade-in duration-200">
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -691,10 +929,10 @@ export default function DeveloperTemplateFourShowcase() {
               <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
                 Transparent Pricing
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-neutral-950">
                 Interactive Project Calculator
               </h2>
-              <p className="mt-3 text-neutral-500 text-sm max-w-lg mx-auto">
+              <p className="mt-3 text-neutral-500 text-sm max-w-lg mx-auto font-normal">
                 Select your deliverables to get an immediate, transparent estimate for scope and turnaround.
               </p>
             </div>
@@ -714,7 +952,7 @@ export default function DeveloperTemplateFourShowcase() {
                     <button
                       key={tier.id}
                       onClick={() => setSelectedPageOption(tier.id as "landing" | "mvp" | "full")}
-                      className={`p-4 rounded-2xl border text-left transition-all ${
+                      className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                         selectedPageOption === tier.id
                           ? "border-neutral-950 bg-neutral-950 text-white shadow-sm"
                           : "border-neutral-200 bg-neutral-50/60 text-neutral-900 hover:border-neutral-300"
@@ -757,7 +995,7 @@ export default function DeveloperTemplateFourShowcase() {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => toggleAddon(addon.id)}
-                            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-neutral-300"
+                            className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-neutral-300 cursor-pointer"
                           />
                           <div>
                             <div className="text-sm font-semibold text-neutral-900">{addon.label}</div>
@@ -781,7 +1019,7 @@ export default function DeveloperTemplateFourShowcase() {
               {/* Estimate Summary */}
               <div className="pt-6 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-neutral-400">Estimated Investment</div>
+                  <div className="text-xs uppercase tracking-wider text-neutral-400 font-medium">Estimated Investment</div>
                   <div className="text-3xl font-bold font-mono text-neutral-950 mt-1">
                     ${totalCalculatedPrice.toLocaleString()}
                   </div>
@@ -792,67 +1030,11 @@ export default function DeveloperTemplateFourShowcase() {
 
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="px-8 py-4 rounded-full bg-neutral-950 text-white font-semibold text-sm hover:bg-neutral-800 transition-all shadow-md hover:scale-[1.02] active:scale-[0.98]"
+                  className="px-8 py-4 rounded-full bg-neutral-950 text-white font-semibold text-sm hover:bg-neutral-800 transition-all shadow-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
                   Lock In This Scope →
                 </button>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================ */}
-        {/* EXPERIENCE TIMELINE SECTION */}
-        {/* ================================================================ */}
-        <section id="experience" className="py-20 border-t border-neutral-200/70">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-14">
-              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                Track Record
-              </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950">
-                10+ Years Building with Founders
-              </h2>
-            </div>
-
-            <div className="relative pl-6 sm:pl-8 border-l border-neutral-200 space-y-12">
-              {[
-                {
-                  period: "2023 — Present",
-                  role: "Independent Design Partner & Pro Expert",
-                  company: "Athos Studio",
-                  desc: "Partnering with early-stage founders to design and ship high-converting Framer and Next.js applications.",
-                },
-                {
-                  period: "2020 — 2023",
-                  role: "Principal Product Designer",
-                  company: "Scale & Cloud Venture Labs",
-                  desc: "Led core product UX for developer tools and AI models serving over 2M monthly active developers.",
-                },
-                {
-                  period: "2017 — 2020",
-                  role: "Senior Design Systems Lead",
-                  company: "Finova Fintech",
-                  desc: "Built tokenized design systems across web and mobile that reduced engineer UI churn by 60%.",
-                },
-                {
-                  period: "2014 — 2017",
-                  role: "Founding UI/UX Designer",
-                  company: "YC Backed Digital Studio",
-                  desc: "Designed early MVPs and marketing engines for 18 Silicon Valley venture startups.",
-                },
-              ].map((item, idx) => (
-                <div key={idx} className="relative group">
-                  <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-indigo-600 group-hover:scale-125 transition-transform" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-                    {item.period}
-                  </span>
-                  <h3 className="text-xl font-semibold text-neutral-900 mt-1">
-                    {item.role} · <span className="text-neutral-500 font-normal">{item.company}</span>
-                  </h3>
-                  <p className="mt-2 text-sm text-neutral-600 leading-relaxed max-w-2xl">{item.desc}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -865,7 +1047,7 @@ export default function DeveloperTemplateFourShowcase() {
             <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
               The Founder Workflow
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-neutral-950">
               From concept to live site in 4 steps
             </h2>
           </div>
@@ -914,7 +1096,7 @@ export default function DeveloperTemplateFourShowcase() {
               <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
                 Insights & Writing
               </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-neutral-950">
                 Thoughts for founders
               </h2>
             </div>
@@ -974,49 +1156,6 @@ export default function DeveloperTemplateFourShowcase() {
         </section>
 
         {/* ================================================================ */}
-        {/* FAQ SECTION */}
-        {/* ================================================================ */}
-        <section id="faq" className="py-20 border-t border-neutral-200/70">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-                Got Questions?
-              </span>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-950">
-                Frequently Asked Questions
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {FAQS.map((faq, index) => {
-                const isOpen = openFaq === index;
-                return (
-                  <div
-                    key={index}
-                    className="rounded-2xl border border-neutral-200/90 bg-white overflow-hidden transition-all shadow-2xs"
-                  >
-                    <button
-                      onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full p-5 text-left flex items-center justify-between text-neutral-900 font-medium text-base hover:text-indigo-600 transition-colors"
-                    >
-                      <span>{faq.question}</span>
-                      <span className="text-xl text-neutral-400 ml-4 font-light">
-                        {isOpen ? "−" : "+"}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-5 pb-5 pt-1 text-sm text-neutral-600 leading-relaxed border-t border-neutral-100">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================ */}
         {/* ATHOS MINIMALIST FOOTER */}
         {/* ================================================================ */}
         <footer className="mt-20 py-12 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-neutral-500">
@@ -1029,7 +1168,7 @@ export default function DeveloperTemplateFourShowcase() {
           <div className="flex items-center gap-6">
             <button
               onClick={() => scrollToSection("home")}
-              className="hover:text-neutral-950 transition-colors"
+              className="hover:text-neutral-950 transition-colors cursor-pointer"
             >
               Back to Top ↑
             </button>
@@ -1060,6 +1199,98 @@ export default function DeveloperTemplateFourShowcase() {
           </div>
         </footer>
       </div>
+
+      {/* ================================================================ */}
+      {/* CASE STUDY DETAILS MODAL */}
+      {/* ================================================================ */}
+      {selectedCaseStudy && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-8 sm:p-10 shadow-2xl border border-neutral-200 relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+            <button
+              onClick={() => setSelectedCaseStudy(null)}
+              className="absolute top-6 right-6 text-neutral-400 hover:text-neutral-900 text-2xl font-bold cursor-pointer"
+              aria-label="Close modal"
+            >
+              ×
+            </button>
+
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold uppercase tracking-wider mb-3">
+              <span>{selectedCaseStudy.category}</span>
+              <span>·</span>
+              <span>{selectedCaseStudy.year}</span>
+            </div>
+
+            <h3 className="text-2xl sm:text-3xl font-semibold text-neutral-900 leading-tight">
+              {selectedCaseStudy.title}
+            </h3>
+
+            <p className="mt-3 text-sm text-neutral-600 leading-relaxed">
+              {selectedCaseStudy.description}
+            </p>
+
+            {/* Artwork Preview */}
+            <div className="mt-6 relative rounded-2xl overflow-hidden aspect-[16/9] shadow-sm bg-neutral-100">
+              <Image
+                src={selectedCaseStudy.image}
+                alt={selectedCaseStudy.title}
+                fill
+                className="object-cover object-center"
+              />
+            </div>
+
+            {/* Metrics Breakdown */}
+            <div className="mt-6 p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80 grid grid-cols-2 gap-4 text-center">
+              <div>
+                <span className="block text-xs text-neutral-500">Average Engagement</span>
+                <span className="block text-2xl font-bold font-mono text-neutral-900 mt-0.5">
+                  {selectedCaseStudy.engagement}
+                </span>
+              </div>
+              <div>
+                <span className="block text-xs text-neutral-500">User Satisfaction</span>
+                <span className="block text-2xl font-bold font-mono text-neutral-900 mt-0.5">
+                  {selectedCaseStudy.satisfaction}
+                </span>
+              </div>
+            </div>
+
+            {/* Deliverables */}
+            <div className="mt-6">
+              <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 block mb-2">
+                Deliverables & Tech Stack
+              </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                {selectedCaseStudy.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="px-3 py-1 rounded-full bg-neutral-100 text-neutral-700 text-xs font-medium"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-between gap-4">
+              <button
+                onClick={() => setSelectedCaseStudy(null)}
+                className="px-5 py-2.5 rounded-full border border-neutral-200 text-neutral-600 text-xs font-semibold hover:border-neutral-400 cursor-pointer"
+              >
+                Close Preview
+              </button>
+              <button
+                onClick={() => {
+                  setSelectedCaseStudy(null);
+                  setIsModalOpen(true);
+                }}
+                className="px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
+              >
+                Start a Similar Project →
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ================================================================ */}
       {/* START A PROJECT MODAL DIALOG */}
@@ -1118,7 +1349,7 @@ export default function DeveloperTemplateFourShowcase() {
 
                   <div>
                     <label className="block text-xs font-medium text-neutral-700 mb-1">Estimated Budget</label>
-                    <select className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-600/30 text-sm bg-white">
+                    <select className="w-full px-4 py-2.5 rounded-xl border border-neutral-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-600/30 text-sm bg-white cursor-pointer">
                       <option>$3,500 – $6,000 (Sprint MVP)</option>
                       <option>$6,000 – $10,000 (Full Platform)</option>
                       <option>$10,000+ (Comprehensive Design System)</option>
@@ -1136,7 +1367,7 @@ export default function DeveloperTemplateFourShowcase() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-neutral-950 text-white font-semibold text-sm hover:bg-neutral-800 transition-colors shadow-sm"
+                    className="w-full py-3.5 rounded-xl bg-neutral-950 text-white font-semibold text-sm hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
                   >
                     Send Brief to Athos →
                   </button>
@@ -1153,7 +1384,7 @@ export default function DeveloperTemplateFourShowcase() {
                 </p>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="mt-6 px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800"
+                  className="mt-6 px-6 py-2.5 rounded-full bg-neutral-950 text-white text-xs font-semibold hover:bg-neutral-800 cursor-pointer"
                 >
                   Close Window
                 </button>
