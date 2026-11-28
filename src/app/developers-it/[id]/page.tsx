@@ -1,6 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import DeveloperTemplateOneShowcase from "@/components/templates/developers/DeveloperTemplateOneShowcase";
+import DeveloperTemplateTwoShowcase from "@/components/templates/developers/DeveloperTemplateTwoShowcase";
 import DeveloperTemplateThreeShowcase from "@/components/templates/developers/DeveloperTemplateThreeShowcase";
 
 export function generateStaticParams() {
@@ -15,6 +16,9 @@ export default async function DevelopersItIdPage({
   const { id } = await params;
   if (id === "1") {
     return <DeveloperTemplateOneShowcase />;
+  }
+  if (id === "2") {
+    return <DeveloperTemplateTwoShowcase />;
   }
   if (id === "3") {
     return <DeveloperTemplateThreeShowcase />;

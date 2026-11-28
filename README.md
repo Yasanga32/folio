@@ -37,4 +37,5 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Developer Templates
 - **Template 1**: `/developers-it/1` — Snilloc Hemingson Frontend Engineer Portfolio
+- **Template 2**: `/developers-it/2` — Maya Ortiz Design Lead & Creative Engineer (with multiplayer moving cursors, typewriter role animation, interactive canvas resize handles, and selected systems)
 - **Template 3**: `/developers-it/3` — John Doe Minimalist Software Engineer Portfolio (with motion tech stack, work history, projects, and about showcase)
