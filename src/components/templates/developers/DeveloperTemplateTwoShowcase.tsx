@@ -4,7 +4,8 @@
  * Developer & IT Template #2 — Maya Ortiz (Design Lead & Creative Engineer)
  * Framer / Figma Live Canvas Theme with Multiplayer Moving Cursors,
  * Typewriter Role Animation, Smart Alignment Guides, Interactive Resize Handles,
- * Projects Showcase, Work History, Sticky Notes, and Canvas Footer.
+ * 3D Interactive Motion Tilt Picture Frame, Services Showcase with Transform Hover,
+ * Projects Showcase, Capabilities, Sticky Notes, and Canvas Footer.
  */
 
 import React, { useState, useEffect, useRef } from "react";
@@ -68,7 +69,7 @@ function MultiplayerCursor({
 
       {/* Name Tag Pill */}
       <div
-        className={`mt-1 ml-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold shadow-md tracking-tight whitespace-nowrap flex items-center gap-1 select-none`}
+        className="mt-1 ml-3 px-2.5 py-0.5 rounded-md text-[11px] font-bold shadow-md tracking-tight whitespace-nowrap flex items-center gap-1 select-none"
         style={{
           backgroundColor: color,
           color: textColor,
@@ -109,6 +110,60 @@ const SAM_WAYPOINTS = [
   { x: 445, y: 565 }, // back to bottom-right handle
 ];
 
+/* --- Services Dataset (Exact from Screenshot: "What I can help you with") --- */
+interface ServiceCard {
+  id: number;
+  title: string;
+  description: string;
+  timeline: string;
+  image: string;
+  tag: string;
+  dimension: string;
+}
+
+const SERVICES_DATA: ServiceCard[] = [
+  {
+    id: 1,
+    title: "Product Strategy",
+    description:
+      "Clarifying user needs, market position and product direction so every decision has a reason behind it.",
+    timeline: "Timeline: 2-3 weeks",
+    image: "/images/developers/services/service-strategy.jpg",
+    tag: "# Service / Strategy",
+    dimension: "388 × 490",
+  },
+  {
+    id: 2,
+    title: "Interaction Design",
+    description:
+      "Flows, states and micro-interactions that make a product feel alive and obvious.",
+    timeline: "Timeline: 3-4 weeks",
+    image: "/images/developers/services/service-interaction.jpg",
+    tag: "# Service / Interaction",
+    dimension: "388 × 490",
+  },
+  {
+    id: 3,
+    title: "UI Design",
+    description:
+      "Clean, scalable visual systems with a type, colour and spacing language your team can extend.",
+    timeline: "Timeline: 4-6 weeks",
+    image: "/images/developers/services/service-ui.jpg",
+    tag: "# Service / UI",
+    dimension: "388 × 490",
+  },
+  {
+    id: 4,
+    title: "Prototyping",
+    description:
+      "Clickable prototypes that test ideas with real people before a line of code is written.",
+    timeline: "Timeline: 1-2 weeks",
+    image: "/images/developers/services/service-prototyping.jpg",
+    tag: "# Service / Prototyping",
+    dimension: "388 × 490",
+  },
+];
+
 export default function DeveloperTemplateTwoShowcase() {
   /* ========================================================================= */
   /* 1. TYPEWRITER EFFECT FOR "a Design Lead|"                                 */
@@ -125,15 +180,12 @@ export default function DeveloperTemplateTwoShowcase() {
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
-        // Typing characters
         if (currentRoleText.length < fullText.length) {
           setCurrentRoleText(fullText.slice(0, currentRoleText.length + 1));
         } else {
-          // Pause at end of word before deleting
           setTimeout(() => setIsDeleting(true), 2400);
         }
       } else {
-        // Deleting characters
         if (currentRoleText.length > 0) {
           setCurrentRoleText(fullText.slice(0, currentRoleText.length - 1));
         } else {
@@ -162,8 +214,6 @@ export default function DeveloperTemplateTwoShowcase() {
   const [lenaClick, setLenaClick] = useState(false);
   const [samClick, setSamClick] = useState(false);
   const [collabActive, setCollabActive] = useState(true);
-
-  // Waypoints for Lena and Sam are defined as LENA_WAYPOINTS and SAM_WAYPOINTS above
 
   useEffect(() => {
     if (!collabActive) return;
@@ -209,6 +259,54 @@ export default function DeveloperTemplateTwoShowcase() {
     setFrameDimensions({ width: w, height: h });
   };
 
+  /* ========================================================================= */
+  /* 4. 3D INTERACTIVE TILT PICTURE MOTION (When cursor moves over image)      */
+  /* ========================================================================= */
+  const [cardTilt, setCardTilt] = useState({
+    rotateX: 0,
+    rotateY: 0,
+    glareX: 50,
+    glareY: 50,
+    isHovered: false,
+  });
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = -((y - centerY) / centerY) * 14;
+    const rotateY = ((x - centerX) / centerX) * 14;
+
+    const glareX = (x / rect.width) * 100;
+    const glareY = (y / rect.height) * 100;
+
+    setCardTilt({
+      rotateX,
+      rotateY,
+      glareX,
+      glareY,
+      isHovered: true,
+    });
+  };
+
+  const handleCardMouseLeave = () => {
+    setCardTilt({
+      rotateX: 0,
+      rotateY: 0,
+      glareX: 50,
+      glareY: 50,
+      isHovered: false,
+    });
+  };
+
+  /* ========================================================================= */
+  /* 5. SERVICES HOVER SELECTION STATE (Card 4 "Prototyping" active by default)*/
+  /* ========================================================================= */
+  const [activeServiceHover, setActiveServiceHover] = useState<number>(3); // 3 = Card 4 (Prototyping)
+
   const handleGetInTouch = () => {
     try {
       navigator.clipboard.writeText("maya.ortiz@design.studio");
@@ -247,14 +345,17 @@ export default function DeveloperTemplateTwoShowcase() {
 
           {/* Canvas Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 text-xs sm:text-sm font-medium text-neutral-600">
+            <a href="#about-card" className="hover:text-black transition-colors">
+              About
+            </a>
+            <a href="#services" className="hover:text-black transition-colors">
+              Services
+            </a>
             <a href="#work" className="hover:text-black transition-colors">
               Selected Work
             </a>
             <a href="#capabilities" className="hover:text-black transition-colors">
               Capabilities
-            </a>
-            <a href="#experience" className="hover:text-black transition-colors">
-              Experience
             </a>
             <a href="#canvas-notes" className="hover:text-black transition-colors">
               Notes
@@ -413,23 +514,15 @@ export default function DeveloperTemplateTwoShowcase() {
                 }}
               >
                 {/* 8 Figma/Framer Square Resize Handles (White with Black Outline) */}
-                {/* 1. Top-Left */}
                 <span className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-nwse-resize" />
-                {/* 2. Top-Center */}
                 <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-ns-resize" />
-                {/* 3. Top-Right */}
                 <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-nesw-resize" />
 
-                {/* 4. Middle-Left */}
                 <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-ew-resize" />
-                {/* 5. Middle-Right */}
                 <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-ew-resize" />
 
-                {/* 6. Bottom-Left */}
                 <span className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-nesw-resize" />
-                {/* 7. Bottom-Center */}
                 <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-20 cursor-ns-resize" />
-                {/* 8. Bottom-Right (Active Drag handle) */}
                 <button
                   type="button"
                   aria-label="Resize handle"
@@ -458,12 +551,10 @@ export default function DeveloperTemplateTwoShowcase() {
 
               {/* Bottom Canvas Info Row: Dimension Badge + Resize Hint */}
               <div className="mt-2.5 flex items-center justify-between text-xs">
-                {/* Dimension Pill (Exact Screenshot: "460 × 575" in lime green) */}
                 <span className="px-2 py-0.5 rounded bg-[#BFFF04] text-neutral-950 font-mono text-[11px] font-bold shadow-2xs select-none">
                   {frameDimensions.width} × {frameDimensions.height}
                 </span>
 
-                {/* Resize Hint Text (Exact Screenshot: "Drag a handle to resize me") */}
                 <div className="text-[11px] font-mono text-neutral-500 flex items-center gap-1">
                   <span>Drag a handle to resize me</span>
                   <span className="text-neutral-400">↘</span>
@@ -502,214 +593,423 @@ export default function DeveloperTemplateTwoShowcase() {
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION 2: SELECTED WORKS (Exact Layout from User Reference Screenshot)    */}
+      {/* SECTION: 3D INTERACTIVE TILT PICTURE CARD & STATEMENT (Exact Screenshot)   */}
       {/* ========================================================================= */}
       <section
-        id="work"
-        className="py-16 sm:py-24 border-t border-neutral-200/80 bg-[#FAFAFA]"
+        id="about-card"
+        className="py-12 sm:py-16 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 w-full"
+      >
+        <div className="rounded-[36px] sm:rounded-[44px] bg-[#EEEEF0] p-8 sm:p-14 lg:p-16 border border-neutral-200/70 shadow-sm relative overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column: Figma Component Card with 3D Motion Tilt Photo */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="w-full max-w-sm sm:max-w-md bg-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-md border border-neutral-200/90 flex flex-col">
+                {/* Top Label Tag: "# Card / Maya" */}
+                <div className="text-[11px] font-mono text-neutral-400 mb-2 flex items-center justify-between">
+                  <span className="font-semibold text-neutral-600">
+                    # Card / Maya
+                  </span>
+                  <span className="text-[10px] text-neutral-400 font-mono">
+                    3D Cursor Motion
+                  </span>
+                </div>
+
+                {/* 3D Motion Tilt Container with 8 Resize Handles */}
+                <div className="relative p-1">
+                  {/* 8 Square Resize Handles (Figma Style) */}
+                  <span className="absolute -top-1 -left-1 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+                  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+
+                  <span className="absolute top-1/2 -left-1 -translate-y-1/2 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+                  <span className="absolute top-1/2 -right-1 -translate-y-1/2 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+
+                  <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+                  <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-white border border-neutral-900 shadow-xs z-30 pointer-events-none" />
+
+                  {/* The 3D Interactive Tilt & Parallax Image Box */}
+                  <div
+                    onMouseMove={handleCardMouseMove}
+                    onMouseLeave={handleCardMouseLeave}
+                    className="relative w-full aspect-[4/5] bg-neutral-900 border border-neutral-900 overflow-hidden cursor-pointer select-none rounded-sm"
+                    style={{
+                      transform: cardTilt.isHovered
+                        ? `perspective(1000px) rotateX(${cardTilt.rotateX}deg) rotateY(${cardTilt.rotateY}deg) scale3d(1.025, 1.025, 1.025)`
+                        : "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+                      transition: cardTilt.isHovered
+                        ? "transform 0.08s ease-out"
+                        : "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+                      transformStyle: "preserve-3d",
+                    }}
+                  >
+                    {/* Dynamic Glare Specular Lighting */}
+                    <div
+                      className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+                      style={{
+                        opacity: cardTilt.isHovered ? 0.35 : 0,
+                        background: `radial-gradient(circle at ${cardTilt.glareX}% ${cardTilt.glareY}%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 65%)`,
+                      }}
+                    />
+
+                    {/* Parallax Moving Image */}
+                    <div
+                      className="relative w-full h-full transition-transform duration-100 ease-out"
+                      style={{
+                        transform: cardTilt.isHovered
+                          ? `translate3d(${-cardTilt.rotateY * 0.8}px, ${cardTilt.rotateX * 0.8}px, 0) scale(1.06)`
+                          : "translate3d(0, 0, 0) scale(1)",
+                      }}
+                    >
+                      <Image
+                        src="/images/developers/maya-portrait.jpg"
+                        alt="Maya Ortiz Portrait"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 420px"
+                        className="object-cover object-center"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Lime Dimension Pill (Exact Screenshot: "571 × 657") */}
+                  <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-30">
+                    <span className="px-2.5 py-0.5 rounded bg-[#BFFF04] text-neutral-950 font-mono text-[11px] font-bold shadow-xs select-none">
+                      571 × 657
+                    </span>
+                  </div>
+                </div>
+
+                {/* Below-Image Meta (Exact Screenshot: Maya Ortiz, Founder and Senior Product Designer) */}
+                <div className="mt-5 pt-1">
+                  <h3 className="text-lg font-bold text-neutral-950">
+                    Maya Ortiz
+                  </h3>
+                  <p className="text-xs text-neutral-500 font-medium mt-0.5">
+                    Founder and Senior Product Designer
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Statement Text + Trusted By + "More about me" Button */}
+            <div className="lg:col-span-7 flex flex-col items-start justify-center">
+              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-neutral-950 tracking-tight leading-[1.3] mb-8 max-w-xl">
+                From first concept to final launch, I craft digital products that look considered, feel effortless and drive real, lasting results.
+              </h2>
+
+              <div className="mb-6">
+                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 block mb-3">
+                  TRUSTED BY CLIENTS
+                </span>
+
+                <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-neutral-600 font-semibold text-sm">
+                  <span className="hover:text-black transition-colors">Northwind</span>
+                  <span className="hover:text-black transition-colors">Lumen&amp;Co</span>
+                  <span className="hover:text-black transition-colors">Parcelly</span>
+                  <span className="hover:text-black transition-colors">Ostra</span>
+                  <span className="hover:text-black transition-colors">Halcyon</span>
+                </div>
+              </div>
+
+              <a
+                href="#services"
+                className="px-7 py-3.5 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white font-semibold text-sm transition-all shadow-md active:scale-95 inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>More about me</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION: WHAT I CAN HELP YOU WITH (4 Cards with Transform on Hover)       */}
+      {/* ========================================================================= */}
+      <section
+        id="services"
+        className="py-16 sm:py-24 border-t border-neutral-200/80 bg-white"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-          {/* Top Pink Alignment Line Guide (Exact from Screenshot) */}
-          <div className="w-full border-t border-pink-400/60 relative mb-8">
-            <span className="w-[1.5px] h-6 bg-pink-500 absolute -top-6 left-0" />
+          {/* Top Pink Alignment Line Guide (Exact from Reference Screenshot) */}
+          <div className="w-full border-t border-pink-500 relative mb-8">
+            <span className="w-[2px] h-6 bg-pink-500 absolute -top-6 left-0" />
             <span className="absolute -top-6 left-2 text-[10px] font-mono font-semibold text-pink-500">
-              section: works
+              section: services
             </span>
           </div>
 
-          {/* Section Header: "Selected works" on Left, "All works" on Right */}
-          <div className="flex items-center justify-between gap-4 mb-10 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-neutral-950 font-sans">
-              Selected works
+          {/* Section Header */}
+          <div className="mb-12 max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-950 font-sans mb-3">
+              What I can help you with
             </h2>
-
-            <button
-              type="button"
-              onClick={() => alert("Showing all archive works")}
-              className="px-4 py-1.5 rounded-full border border-neutral-300 bg-white hover:border-neutral-950 text-neutral-900 font-semibold text-xs sm:text-sm transition-all shadow-2xs active:scale-95 cursor-pointer"
-            >
-              All works
-            </button>
+            <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+              From early research to polished interfaces, I cover the full design process so your product feels considered at every step.
+            </p>
           </div>
 
-          {/* 2x2 Grid: Orbit, Pilot, Kite, Grid (Exact Screenshots) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12">
-            {/* 1. Orbit (Web app · 2025) - Interactive Figma Selection Frame */}
-            <div className="flex flex-col group cursor-pointer">
-              {/* Figma Frame Top Label: "# Project / Cover" */}
-              <div className="text-[11px] font-mono text-neutral-500 mb-1.5 flex items-center justify-between">
-                <span className="font-semibold text-neutral-700">
-                  # Project / Cover
-                </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
-                  Cover · 100%
-                </span>
+          {/* 4 Cards Grid with Dynamic "Hover Becomes Last Card" Transformation */}
+          <div
+            onMouseLeave={() => setActiveServiceHover(3)} // defaults back to Card 4 (Prototyping) as in screenshot
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch pt-2 pb-8"
+          >
+            {SERVICES_DATA.map((card, idx) => {
+              const isActive = activeServiceHover === idx;
+
+              return (
+                <div
+                  key={card.id}
+                  onMouseEnter={() => setActiveServiceHover(idx)}
+                  className={`rounded-2xl transition-all duration-300 relative flex flex-col justify-between cursor-pointer select-none group ${
+                    isActive
+                      ? "bg-[#18181b] text-white border-2 border-neutral-950 shadow-2xl scale-[1.02] p-5 z-20"
+                      : "bg-white text-neutral-900 border border-neutral-200/90 shadow-2xs hover:border-neutral-400 p-5 z-10"
+                  }`}
+                >
+                  {/* If Active: Render 8 Square Resize Handles (Figma Frame Style) */}
+                  {isActive && (
+                    <>
+                      {/* Top Frame Tag: "# Service / <Name>" */}
+                      <div className="text-[10px] font-mono text-neutral-400 mb-2 flex items-center justify-between">
+                        <span className="font-semibold text-neutral-300">
+                          {card.tag}
+                        </span>
+                        <span className="text-[9px] text-[#BFFF04] font-mono">
+                          Active Frame
+                        </span>
+                      </div>
+
+                      {/* 8 Handles */}
+                      <span className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                      <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                      <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+
+                      <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                      <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+
+                      <span className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                      <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                      <span className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+
+                      {/* Bottom Dimension Badge (Exact Screenshot: "388 × 490") */}
+                      <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+                        <span className="px-2.5 py-0.5 rounded bg-[#BFFF04] text-neutral-950 font-mono text-[10px] font-bold shadow-xs select-none">
+                          {card.dimension}
+                        </span>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Card Content Top: Image + Texts */}
+                  <div>
+                    {/* Top Image Preview */}
+                    <div
+                      className={`relative w-full rounded-xl overflow-hidden mb-4 border transition-all duration-300 ${
+                        isActive
+                          ? "border-neutral-700/80 shadow-md aspect-[4/3] bg-neutral-950"
+                          : "border-neutral-100 aspect-[4/3] bg-neutral-50"
+                      }`}
+                    >
+                      <Image
+                        src={card.image}
+                        alt={card.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 320px"
+                        className={`object-cover object-center transition-transform duration-500 ${
+                          isActive ? "scale-105" : "group-hover:scale-105"
+                        }`}
+                      />
+                    </div>
+
+                    {/* Service Title */}
+                    <h3
+                      className={`text-lg sm:text-xl font-bold tracking-tight mb-2 transition-colors ${
+                        isActive ? "text-white" : "text-neutral-950"
+                      }`}
+                    >
+                      {card.title}
+                    </h3>
+
+                    {/* Service Description */}
+                    <p
+                      className={`text-xs leading-relaxed font-normal mb-6 transition-colors ${
+                        isActive ? "text-neutral-300" : "text-neutral-600"
+                      }`}
+                    >
+                      {card.description}
+                    </p>
+                  </div>
+
+                  {/* Card Content Bottom: Timeline Pill Badge */}
+                  <div className="pt-2">
+                    <span
+                      className={`inline-block px-3 py-1 rounded-full font-mono text-[11px] font-semibold transition-all select-none ${
+                        isActive
+                          ? "bg-[#BFFF04] text-neutral-950 font-bold shadow-xs"
+                          : "bg-neutral-950 text-white"
+                      }`}
+                    >
+                      {card.timeline}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 2: SELECTED WORKS (Interactive Framer Preview Cards)              */}
+      {/* ========================================================================= */}
+      <section
+        id="work"
+        className="py-20 sm:py-28 border-t border-neutral-200/80 bg-[#FAFAFA]"
+      >
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-mono uppercase tracking-widest text-neutral-600 mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#BFFF04]" />
+                <span>Frame: 02 · Projects</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-neutral-950 font-sans">
+                Selected Work &amp; Systems
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-neutral-500 max-w-md leading-relaxed">
+              Design systems, digital products, and high-performance interfaces built in tight collaboration with engineering squads.
+            </p>
+          </div>
+
+          {/* 4 Cards Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+            {/* Card 1 */}
+            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
+                  <span># 01 · FINTECH OS</span>
+                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
+                    PROD LIVE
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
+                  Pulse — Next-Gen Treasury Platform
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
+                  End-to-end design system, high-density transaction tables, and real-time cash flow telemetry supporting $4.2B annual volume.
+                </p>
               </div>
 
-              {/* Bounding Box with 8 Resize Handles (Exact from Screenshot) */}
-              <div className="relative border border-neutral-900 bg-neutral-950 rounded-xs overflow-visible shadow-lg">
-                {/* 8 Resize Handles */}
-                <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-                <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-neutral-950 shadow-xs z-20" />
-
-                {/* Cropped Image: Orbit Desk Workspace */}
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100">
-                  <Image
-                    src="/images/developers/project-orbit.jpg"
-                    alt="Orbit — A calmer way for small teams to plan their cash flow"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 600px"
-                    className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                  />
-                </div>
-
-                {/* Bottom Dimension Pill (Exact from Screenshot: "700 × 500" in lime) */}
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20">
-                  <span className="px-2 py-0.5 rounded bg-[#BFFF04] text-neutral-950 font-mono text-[10px] font-bold shadow-xs select-none">
-                    700 × 500
+              <div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Design Systems
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Next.js
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Figma Tokens
                   </span>
                 </div>
               </div>
+            </div>
 
-              {/* Title, Subtitle & Meta Row */}
-              <div className="mt-5 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-neutral-950 group-hover:text-black transition-colors">
-                    Orbit
-                  </h3>
-                  <p className="mt-0.5 text-xs sm:text-sm text-neutral-600 leading-normal">
-                    A calmer way for small teams to plan their cash flow.
-                  </p>
+            {/* Card 2 */}
+            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
+                  <span># 02 · HEALTHCARE</span>
+                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
+                    4.9 ★ RATING
+                  </span>
                 </div>
-                <span className="text-xs font-mono text-neutral-400 shrink-0 mt-0.5">
-                  Web app · 2025
-                </span>
+                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
+                  LumenCare — Telehealth Consult Portal
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
+                  Calm, accessible patient triage flows with end-to-end WebRTC video consults and automated clinical charting integration.
+                </p>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    WCAG AAA
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    React
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Tailwind CSS
+                  </span>
+                </div>
               </div>
             </div>
 
-            {/* 2. Pilot (Mobile app · 2026) - Exact from Screenshot */}
-            <div className="flex flex-col group cursor-pointer">
-              <div className="text-[11px] font-mono text-neutral-500 mb-1.5 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="font-semibold text-neutral-700">
-                  # Project / Pilot
-                </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
-                  Mobile · 100%
-                </span>
+            {/* Card 3 */}
+            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
+                  <span># 03 · DEVELOPER TOOLING</span>
+                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
+                    18.2K STARS
+                  </span>
+                </div>
+                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
+                  Kinetix — Motion Component Engine
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
+                  Physics-based animation primitives, spring curves, and gestures for fluid web and desktop canvas environments.
+                </p>
               </div>
 
-              {/* Image Frame */}
-              <div className="relative border border-transparent group-hover:border-neutral-900 bg-neutral-950 rounded-xs overflow-hidden shadow-lg transition-colors">
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100">
-                  <Image
-                    src="/images/developers/project-pilot.jpg"
-                    alt="Pilot — A medication companion that older patients actually keep using"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 600px"
-                    className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                  />
+              <div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Framer Motion
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    TypeScript
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    WebGL
+                  </span>
                 </div>
-              </div>
-
-              {/* Title, Subtitle & Meta Row */}
-              <div className="mt-5 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-neutral-950 group-hover:text-black transition-colors">
-                    Pilot
-                  </h3>
-                  <p className="mt-0.5 text-xs sm:text-sm text-neutral-600 leading-normal">
-                    A medication companion that older patients actually keep using.
-                  </p>
-                </div>
-                <span className="text-xs font-mono text-neutral-400 shrink-0 mt-0.5">
-                  Mobile app · 2026
-                </span>
               </div>
             </div>
 
-            {/* 3. Kite (Web app · 2025) - Exact from Screenshot */}
-            <div className="flex flex-col group cursor-pointer">
-              <div className="text-[11px] font-mono text-neutral-500 mb-1.5 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="font-semibold text-neutral-700">
-                  # Project / Kite
-                </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
-                  App · 100%
-                </span>
-              </div>
-
-              {/* Image Frame */}
-              <div className="relative border border-transparent group-hover:border-neutral-900 bg-neutral-950 rounded-xs overflow-hidden shadow-lg transition-colors">
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100">
-                  <Image
-                    src="/images/developers/project-kite.jpg"
-                    alt="Kite — Live shipment tracking that dispatchers can read at a glance"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 600px"
-                    className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                  />
+            {/* Card 4 */}
+            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
+                  <span># 04 · WORKSPACE</span>
+                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
+                    95K MAU
+                  </span>
                 </div>
+                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
+                  Parcelly — Automated Route Dispatch
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
+                  Real-time fleet tracking, geofencing overlays, and driver mobile apps tailored for split-second logistics efficiency.
+                </p>
               </div>
 
-              {/* Title, Subtitle & Meta Row */}
-              <div className="mt-5 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-neutral-950 group-hover:text-black transition-colors">
-                    Kite
-                  </h3>
-                  <p className="mt-0.5 text-xs sm:text-sm text-neutral-600 leading-normal">
-                    Live shipment tracking that dispatchers can read at a glance.
-                  </p>
+              <div>
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Mapbox GL
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    WebSocket
+                  </span>
+                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
+                    Design Systems
+                  </span>
                 </div>
-                <span className="text-xs font-mono text-neutral-400 shrink-0 mt-0.5">
-                  Web app · 2025
-                </span>
-              </div>
-            </div>
-
-            {/* 4. Grid (Design system · 2025) - Exact from Screenshot */}
-            <div className="flex flex-col group cursor-pointer">
-              <div className="text-[11px] font-mono text-neutral-500 mb-1.5 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="font-semibold text-neutral-700">
-                  # Project / Grid
-                </span>
-                <span className="text-[10px] text-neutral-400 font-mono">
-                  System · 100%
-                </span>
-              </div>
-
-              {/* Image Frame */}
-              <div className="relative border border-transparent group-hover:border-neutral-900 bg-neutral-950 rounded-xs overflow-hidden shadow-lg transition-colors">
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100">
-                  <Image
-                    src="/images/developers/project-grid.jpg"
-                    alt="Grid — One design system for four product teams and two platforms"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 600px"
-                    className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-                  />
-                </div>
-              </div>
-
-              {/* Title, Subtitle & Meta Row */}
-              <div className="mt-5 flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-neutral-950 group-hover:text-black transition-colors">
-                    Grid
-                  </h3>
-                  <p className="mt-0.5 text-xs sm:text-sm text-neutral-600 leading-normal">
-                    One design system for four product teams and two platforms.
-                  </p>
-                </div>
-                <span className="text-xs font-mono text-neutral-400 shrink-0 mt-0.5">
-                  Design system · 2025
-                </span>
               </div>
             </div>
           </div>
