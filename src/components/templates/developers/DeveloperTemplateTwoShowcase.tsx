@@ -5,7 +5,8 @@
  * Framer / Figma Live Canvas Theme with Multiplayer Moving Cursors,
  * Typewriter Role Animation, Smart Alignment Guides, Interactive Resize Handles,
  * 3D Interactive Motion Tilt Picture Frame, Services Showcase with Transform Hover,
- * Projects Showcase, Capabilities, Sticky Notes, and Canvas Footer.
+ * Thoughts on Design & Craft (Articles with Figma Canvas Selection),
+ * and Collaborative "Let's work together." Canvas Footer with Maya Ortiz Watermark.
  */
 
 import React, { useState, useEffect, useRef } from "react";
@@ -164,6 +165,58 @@ const SERVICES_DATA: ServiceCard[] = [
   },
 ];
 
+/* --- Articles Dataset (Exact from Screenshot: "Thoughts on design and craft") --- */
+interface ArticleCard {
+  id: number;
+  category: string;
+  date: string;
+  readTime: string;
+  title: string;
+  snippet: string;
+  image: string;
+  tag: string;
+  dimension: string;
+}
+
+const ARTICLES_DATA: ArticleCard[] = [
+  {
+    id: 1,
+    category: "Design",
+    date: "Oct 14, 2026",
+    readTime: "6 min",
+    title: "Why constraints are the foundation of great design",
+    snippet:
+      "The best briefs I've had were the tightest ones. Here's why limits make better products.",
+    image: "/images/developers/articles/article-constraints.jpg",
+    tag: "# Article / Cover",
+    dimension: "520 × 390",
+  },
+  {
+    id: 2,
+    category: "Design",
+    date: "Sep 30, 2026",
+    readTime: "5 min",
+    title: "The art of white space in modern interfaces",
+    snippet:
+      "Empty space isn't wasted space. It's how a screen tells you what matters.",
+    image: "/images/developers/articles/article-whitespace.jpg",
+    tag: "# Article / Cover",
+    dimension: "520 × 390",
+  },
+  {
+    id: 3,
+    category: "Process",
+    date: "Sep 12, 2026",
+    readTime: "8 min",
+    title: "Building a design system from scratch",
+    snippet:
+      "What I learned building Grid for four product teams, and what I'd do differently.",
+    image: "/images/developers/articles/article-designsystem.jpg",
+    tag: "# Article / Cover",
+    dimension: "520 × 390",
+  },
+];
+
 export default function DeveloperTemplateTwoShowcase() {
   /* ========================================================================= */
   /* 1. TYPEWRITER EFFECT FOR "a Design Lead|"                                 */
@@ -173,7 +226,6 @@ export default function DeveloperTemplateTwoShowcase() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isCursorVisible, setIsCursorVisible] = useState(true);
 
-  // Typewriter typing loop
   useEffect(() => {
     const fullText = ROLES[roleIndex];
     const typingSpeed = isDeleting ? 40 : 90;
@@ -198,7 +250,6 @@ export default function DeveloperTemplateTwoShowcase() {
     return () => clearTimeout(timer);
   }, [currentRoleText, isDeleting, roleIndex]);
 
-  // Blinking cursor pulse
   useEffect(() => {
     const cursorInterval = setInterval(() => {
       setIsCursorVisible((prev) => !prev);
@@ -254,7 +305,6 @@ export default function DeveloperTemplateTwoShowcase() {
   const [contactSuccess, setContactSuccess] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Quick resize presets matching Figma/Framer presets
   const handleDimensionPreset = (w: number, h: number) => {
     setFrameDimensions({ width: w, height: h });
   };
@@ -307,13 +357,43 @@ export default function DeveloperTemplateTwoShowcase() {
   /* ========================================================================= */
   const [activeServiceHover, setActiveServiceHover] = useState<number>(3); // 3 = Card 4 (Prototyping)
 
+  /* ========================================================================= */
+  /* 6. ARTICLES HOVER SELECTION STATE (Article 3 active by default)           */
+  /* ========================================================================= */
+  const [activeArticleHover, setActiveArticleHover] = useState<number>(2); // 2 = Article 3
+
+  /* ========================================================================= */
+  /* 7. DYNAMIC LIVE LISBON TIME                                               */
+  /* ========================================================================= */
+  const [lisbonTime, setLisbonTime] = useState("10:30 in Lisbon");
+
+  useEffect(() => {
+    const updateTime = () => {
+      try {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("en-GB", {
+          timeZone: "Europe/Lisbon",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+        setLisbonTime(`${timeStr} in Lisbon`);
+      } catch {
+        setLisbonTime("10:30 in Lisbon");
+      }
+    };
+    updateTime();
+    const timer = setInterval(updateTime, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
   const handleGetInTouch = () => {
     try {
-      navigator.clipboard.writeText("maya.ortiz@design.studio");
+      navigator.clipboard.writeText("hello@mayaortiz.design");
       setContactSuccess(true);
       setTimeout(() => setContactSuccess(false), 4000);
     } catch {
-      alert("Contact: maya.ortiz@design.studio");
+      alert("Contact: hello@mayaortiz.design");
     }
   };
 
@@ -351,14 +431,14 @@ export default function DeveloperTemplateTwoShowcase() {
             <a href="#services" className="hover:text-black transition-colors">
               Services
             </a>
+            <a href="#articles" className="hover:text-black transition-colors">
+              Articles
+            </a>
             <a href="#work" className="hover:text-black transition-colors">
-              Selected Work
+              Work
             </a>
-            <a href="#capabilities" className="hover:text-black transition-colors">
-              Capabilities
-            </a>
-            <a href="#canvas-notes" className="hover:text-black transition-colors">
-              Notes
+            <a href="#contact" className="hover:text-black transition-colors">
+              Contact
             </a>
           </nav>
 
@@ -751,7 +831,7 @@ export default function DeveloperTemplateTwoShowcase() {
 
           {/* 4 Cards Grid with Dynamic "Hover Becomes Last Card" Transformation */}
           <div
-            onMouseLeave={() => setActiveServiceHover(3)} // defaults back to Card 4 (Prototyping) as in screenshot
+            onMouseLeave={() => setActiveServiceHover(3)}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch pt-2 pb-8"
           >
             {SERVICES_DATA.map((card, idx) => {
@@ -861,358 +941,330 @@ export default function DeveloperTemplateTwoShowcase() {
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION 2: SELECTED WORKS (Interactive Framer Preview Cards)              */}
+      {/* SECTION: THOUGHTS ON DESIGN AND CRAFT (Articles - Exact Screenshot)        */}
       {/* ========================================================================= */}
       <section
-        id="work"
-        className="py-20 sm:py-28 border-t border-neutral-200/80 bg-[#FAFAFA]"
+        id="articles"
+        className="py-16 sm:py-24 border-t border-neutral-200/80 bg-[#FAFAFA]"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          {/* Top Pink Alignment Line Guide (Exact from Screenshot) */}
+          <div className="w-full border-t border-pink-500 relative mb-8">
+            <span className="w-[2px] h-6 bg-pink-500 absolute -top-6 left-0" />
+            <span className="absolute -top-6 left-2 text-[10px] font-mono font-semibold text-pink-500">
+              section: articles
+            </span>
+          </div>
+
+          {/* Section Header Row (Exact Screenshot: 2-line title, subtitle, "All articles" button) */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-neutral-200 text-xs font-mono uppercase tracking-widest text-neutral-600 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#BFFF04]" />
-                <span>Frame: 02 · Projects</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-neutral-950 font-sans">
-                Selected Work &amp; Systems
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-neutral-950 tracking-tight leading-[1.1] mb-3">
+                Thoughts on <br className="hidden sm:inline" />
+                design and craft
               </h2>
+              <p className="text-xs sm:text-sm text-neutral-500 max-w-lg leading-relaxed">
+                Essays and lessons on design, process and the small details that shape great products.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-neutral-500 max-w-md leading-relaxed">
-              Design systems, digital products, and high-performance interfaces built in tight collaboration with engineering squads.
-            </p>
+
+            <div>
+              <button
+                type="button"
+                className="px-5 py-2.5 rounded-full border border-neutral-300 hover:border-black bg-white text-neutral-800 font-semibold text-xs transition-all shadow-2xs hover:shadow-xs cursor-pointer"
+              >
+                All articles
+              </button>
+            </div>
           </div>
 
-          {/* 4 Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
-            {/* Card 1 */}
-            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
-                  <span># 01 · FINTECH OS</span>
-                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
-                    PROD LIVE
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
-                  Pulse — Next-Gen Treasury Platform
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  End-to-end design system, high-density transaction tables, and real-time cash flow telemetry supporting $4.2B annual volume.
-                </p>
-              </div>
+          {/* 3 Articles Grid (Article 3 has active Figma Selection Frame by default) */}
+          <div
+            onMouseLeave={() => setActiveArticleHover(2)}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start pt-2 pb-8"
+          >
+            {ARTICLES_DATA.map((article, idx) => {
+              const isActive = activeArticleHover === idx;
 
-              <div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Design Systems
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Next.js
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Figma Tokens
-                  </span>
-                </div>
-              </div>
-            </div>
+              return (
+                <article
+                  key={article.id}
+                  onMouseEnter={() => setActiveArticleHover(idx)}
+                  className="flex flex-col group cursor-pointer"
+                >
+                  {/* Top Image Box with Figma Frame if Active */}
+                  <div className="relative mb-4">
+                    {/* Frame Tag: "# Article / Cover" if Active */}
+                    {isActive && (
+                      <div className="text-[10px] font-mono text-neutral-400 mb-1 flex items-center justify-between">
+                        <span className="font-semibold text-neutral-600">
+                          {article.tag}
+                        </span>
+                        <span className="text-[9px] text-[#BFFF04] font-mono bg-neutral-900 px-1.5 py-0.2 rounded">
+                          Selected
+                        </span>
+                      </div>
+                    )}
 
-            {/* Card 2 */}
-            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
-                  <span># 02 · HEALTHCARE</span>
-                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
-                    4.9 ★ RATING
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
-                  LumenCare — Telehealth Consult Portal
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  Calm, accessible patient triage flows with end-to-end WebRTC video consults and automated clinical charting integration.
-                </p>
-              </div>
+                    {/* Image Container with 8 Handles if Active */}
+                    <div
+                      className={`relative w-full aspect-[4/3] overflow-hidden transition-all duration-300 ${
+                        isActive
+                          ? "border border-neutral-900 shadow-xl"
+                          : "rounded-xl border border-neutral-200/80 shadow-xs"
+                      }`}
+                    >
+                      {isActive && (
+                        <>
+                          {/* 8 Square Resize Handles */}
+                          <span className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                          <span className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
 
-              <div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    WCAG AAA
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    React
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Tailwind CSS
-                  </span>
-                </div>
-              </div>
-            </div>
+                          <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                          <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
 
-            {/* Card 3 */}
-            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
-                  <span># 03 · DEVELOPER TOOLING</span>
-                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
-                    18.2K STARS
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
-                  Kinetix — Motion Component Engine
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  Physics-based animation primitives, spring curves, and gestures for fluid web and desktop canvas environments.
-                </p>
-              </div>
+                          <span className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                          <span className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border border-neutral-950 shadow-xs z-30" />
+                        </>
+                      )}
 
-              <div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Framer Motion
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    TypeScript
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    WebGL
-                  </span>
-                </div>
-              </div>
-            </div>
+                      <Image
+                        src={article.image}
+                        alt={article.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 360px"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      />
 
-            {/* Card 4 */}
-            <div className="rounded-3xl border border-neutral-200/90 bg-white p-8 sm:p-10 shadow-xs hover:shadow-lg hover:border-neutral-400 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-neutral-400 mb-4">
-                  <span># 04 · WORKSPACE</span>
-                  <span className="text-[#BFFF04] bg-neutral-950 px-2 py-0.5 rounded font-bold">
-                    95K MAU
-                  </span>
-                </div>
-                <h3 className="text-2xl font-bold text-neutral-950 tracking-tight group-hover:text-black mb-3">
-                  Parcelly — Automated Route Dispatch
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
-                  Real-time fleet tracking, geofencing overlays, and driver mobile apps tailored for split-second logistics efficiency.
-                </p>
-              </div>
+                      {/* Dimension Badge (Exact Screenshot: "520 × 390") */}
+                      {isActive && (
+                        <div className="absolute bottom-2 right-2 z-30 pointer-events-none">
+                          <span className="px-2 py-0.5 rounded bg-[#BFFF04] text-neutral-950 font-mono text-[10px] font-bold shadow-xs select-none">
+                            {article.dimension}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
 
-              <div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-neutral-200/80">
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Mapbox GL
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    WebSocket
-                  </span>
-                  <span className="px-2.5 py-1 rounded-md bg-neutral-100 border border-neutral-200 text-neutral-700 font-mono text-[11px]">
-                    Design Systems
-                  </span>
-                </div>
-              </div>
-            </div>
+                  {/* Metadata Pill (Category · Date · Read Time) */}
+                  <div className="flex items-center gap-2 mb-2 text-[11px] font-mono text-neutral-500">
+                    <span className="font-semibold text-neutral-800">
+                      {article.category}
+                    </span>
+                    <span className="text-neutral-300">·</span>
+                    <span>{article.date}</span>
+                    <span className="text-neutral-300">·</span>
+                    <span>{article.readTime}</span>
+                  </div>
+
+                  {/* Article Title */}
+                  <h3 className="text-lg font-bold text-neutral-950 group-hover:text-neutral-700 transition-colors leading-snug mb-2">
+                    {article.title}
+                  </h3>
+
+                  {/* Article Snippet */}
+                  <p className="text-xs text-neutral-500 leading-relaxed font-normal">
+                    {article.snippet}
+                  </p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION 3: CAPABILITIES & DESIGN TOKENS (Interactive Inspector)           */}
+      {/* SECTION: EXACT COLLABORATIVE CANVAS FOOTER (Exact from Screenshot)        */}
       {/* ========================================================================= */}
-      <section
-        id="capabilities"
-        className="py-20 sm:py-28 border-t border-neutral-200/80 bg-[#FAFAFA]"
+      <footer
+        id="contact"
+        className="w-full bg-black text-white pt-20 pb-16 border-t border-neutral-900 relative overflow-hidden"
       >
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-2">
-              Capabilities &amp; Philosophy
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-neutral-950">
-              Where Design Meets Code
-            </h2>
-            <p className="mt-3 text-xs sm:text-sm text-neutral-500 leading-relaxed">
-              Every detail is shaped with design-system rigor, accessible typography, and production-grade frontend architecture.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <div className="p-8 rounded-3xl bg-white border border-neutral-200 shadow-2xs hover:border-neutral-400 transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#BFFF04] flex items-center justify-center font-mono font-bold text-black mb-5">
-                01
-              </div>
-              <h3 className="text-xl font-bold text-neutral-950 mb-2">
-                Design Systems &amp; Tokens
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Building scalable component libraries in Figma, mapped 1:1 with React &amp; Tailwind tokens for frictionless engineer handoffs.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-white border border-neutral-200 shadow-2xs hover:border-neutral-400 transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-[#18181b] flex items-center justify-center font-mono font-bold text-white mb-5">
-                02
-              </div>
-              <h3 className="text-xl font-bold text-neutral-950 mb-2">
-                Design Engineering
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Writing production TypeScript, CSS animations, and interactive gesture prototypes with high fidelity and zero layout jank.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-white border border-neutral-200 shadow-2xs hover:border-neutral-400 transition-all">
-              <div className="w-10 h-10 rounded-2xl bg-neutral-200 flex items-center justify-center font-mono font-bold text-black mb-5">
-                03
-              </div>
-              <h3 className="text-xl font-bold text-neutral-950 mb-2">
-                Product Architecture
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Transforming ambiguous product specs into clear user flows, edge-case solutions, and delightful micro-interactions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* SECTION 4: COLLABORATIVE CANVAS STICKY NOTES                              */}
-      {/* ========================================================================= */}
-      <section
-        id="canvas-notes"
-        className="py-20 sm:py-28 border-t border-neutral-200/80 bg-white"
-      >
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="text-center max-w-xl mx-auto mb-14">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-2">
-              Peer Feedback · Live Canvas Notes
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-neutral-950">
-              What Teams Say
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Note 1 */}
-            <div className="p-7 rounded-2xl bg-[#FFFDE7] border border-amber-200/80 shadow-xs rotate-[-1deg] hover:rotate-0 transition-transform">
-              <div className="flex items-center gap-2 mb-3 text-xs font-bold text-neutral-900">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <span>Lena Vance · VP Product</span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                &ldquo;Maya bridged the gap between our high-level vision and engineering reality faster than anyone I&apos;ve worked with. The design system cut our sprint cycle times by 40%.&rdquo;
-              </p>
-            </div>
-
-            {/* Note 2 */}
-            <div className="p-7 rounded-2xl bg-[#E8F5E9] border border-emerald-200/80 shadow-xs rotate-[1.5deg] hover:rotate-0 transition-transform">
-              <div className="flex items-center gap-2 mb-3 text-xs font-bold text-neutral-900">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#BFFF04]" />
-                <span>Sam Chen · Lead Engineer</span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                &ldquo;A rare designer who understands DOM lifecycles, CSS variables, and accessibility out of the box. Her handoff specs are pure engineering gold.&rdquo;
-              </p>
-            </div>
-
-            {/* Note 3 */}
-            <div className="p-7 rounded-2xl bg-[#EDE7F6] border border-purple-200/80 shadow-xs rotate-[-1.5deg] hover:rotate-0 transition-transform">
-              <div className="flex items-center gap-2 mb-3 text-xs font-bold text-neutral-900">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
-                <span>Alex Rivera · Head of Design</span>
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                &ldquo;Every interface Maya creates has a calm, deliberate clarity. She turned our convoluted multi-step checkout into an intuitive, joyful flow.&rdquo;
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* SECTION 5: CALL TO ACTION BANNER                                          */}
-      {/* ========================================================================= */}
-      <section className="py-20 sm:py-28 max-w-5xl mx-auto px-6 sm:px-10 text-center">
-        <div className="rounded-[36px] sm:rounded-[44px] bg-neutral-950 text-white p-10 sm:p-16 lg:p-20 shadow-2xl relative overflow-hidden">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-mono text-[#BFFF04] mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#BFFF04] animate-pulse" />
-            <span>Open for Q1 &amp; Q2 Projects</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-6">
-            Let&apos;s build something calm and clear.
-          </h2>
-
-          <p className="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto mb-8 leading-relaxed">
-            Available for selected design leadership roles, design system sprints, and high-impact digital product builds.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={handleGetInTouch}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#BFFF04] text-black font-bold text-sm hover:bg-[#aee604] transition-all shadow-md active:scale-95 cursor-pointer"
-            >
-              {contactSuccess ? "✓ Email Copied!" : "Get in touch"}
-            </button>
-            <a
-              href="mailto:maya.ortiz@design.studio"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-full border border-neutral-700 bg-neutral-900/80 hover:bg-neutral-800 text-white font-medium text-sm transition-all text-center"
-            >
-              maya.ortiz@design.studio
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* FOOTER BAR (Canvas Status Bar + Links)                                    */}
-      {/* ========================================================================= */}
-      <footer className="w-full border-t border-neutral-200 bg-neutral-950 text-neutral-400 py-12 text-xs">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <span className="text-lg font-black text-white">
-              Maya<span className="text-[#BFFF04]">.</span>
-            </span>
-            <span className="text-neutral-600">|</span>
-            <span className="font-mono text-[11px] text-neutral-500">
-              Framer Canvas 100% · Grid 8pt
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+          {/* Top Pink Alignment Line Guide */}
+          <div className="w-full border-t border-pink-500/60 relative mb-14">
+            <span className="w-[2px] h-6 bg-pink-500 absolute -top-6 left-0" />
+            <span className="absolute -top-6 left-2 text-[10px] font-mono font-semibold text-pink-500">
+              footer: collaborate
             </span>
           </div>
 
-          <div className="flex items-center gap-6 font-medium text-neutral-300">
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              Twitter
-            </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              LinkedIn
-            </a>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1 font-semibold text-[#BFFF04]"
-            >
-              Back to Top ↑
-            </button>
+          {/* Main Grid: Left CTA Statement + Right Directory Columns */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start pb-16 border-b border-neutral-800/80">
+            {/* Left CTA Column (Exact from Screenshot) */}
+            <div className="lg:col-span-7 flex flex-col items-start">
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08] mb-4">
+                Let&apos;s work together.
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed mb-8">
+                Have a product that needs to feel simpler? Tell me about it and I&apos;ll reply within two working days.
+              </p>
+
+              {/* Two Action Buttons (Exact Screenshot: "Start a project" lime pill + "hello@mayaortiz.design" dark pill) */}
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={handleGetInTouch}
+                  className="px-6 py-3 rounded-full bg-[#BFFF04] text-black font-bold text-xs sm:text-sm hover:bg-[#aee604] transition-all shadow-md active:scale-95 cursor-pointer"
+                >
+                  Start a project
+                </button>
+
+                <a
+                  href="mailto:hello@mayaortiz.design"
+                  className="px-6 py-3 rounded-full border border-neutral-700 bg-neutral-900/90 hover:border-neutral-500 text-white font-mono text-xs transition-all cursor-pointer"
+                >
+                  hello@mayaortiz.design
+                </a>
+              </div>
+            </div>
+
+            {/* Right Directory Columns: PAGES, INFO, SOCIAL (Exact from Screenshot) */}
+            <div className="lg:col-span-5 grid grid-cols-3 gap-6 sm:gap-8 pt-2">
+              {/* PAGES */}
+              <div>
+                <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 mb-4">
+                  PAGES
+                </h4>
+                <ul className="space-y-2.5 text-xs">
+                  <li>
+                    <a href="#" className="text-neutral-300 hover:text-white transition-colors">
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#work" className="text-neutral-300 hover:text-white transition-colors">
+                      Work
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#about-card" className="text-neutral-300 hover:text-white transition-colors">
+                      About
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#articles" className="text-neutral-300 hover:text-white transition-colors">
+                      Journal
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* INFO */}
+              <div>
+                <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 mb-4">
+                  INFO
+                </h4>
+                <ul className="space-y-2.5 text-xs">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={handleGetInTouch}
+                      className="text-neutral-300 hover:text-white transition-colors cursor-pointer text-left"
+                    >
+                      Contact
+                    </button>
+                  </li>
+                  <li>
+                    <span className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
+                      Privacy
+                    </span>
+                  </li>
+                  <li>
+                    <span className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
+                      Terms
+                    </span>
+                  </li>
+                  <li>
+                    <span className="text-neutral-300 hover:text-white transition-colors cursor-pointer">
+                      404
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* SOCIAL */}
+              <div>
+                <h4 className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-500 mb-4">
+                  SOCIAL
+                </h4>
+                <ul className="space-y-2.5 text-xs">
+                  <li>
+                    <a
+                      href="https://linkedin.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-300 hover:text-white transition-colors"
+                    >
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://dribbble.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-300 hover:text-white transition-colors"
+                    >
+                      Dribbble
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://instagram.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-300 hover:text-white transition-colors"
+                    >
+                      Instagram
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://twitter.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-neutral-300 hover:text-white transition-colors"
+                    >
+                      X
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Info Strip: Copyright + Lisbon Time + Back to Top (Exact Screenshot) */}
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+            <div>
+              &copy; {new Date().getFullYear()} Maya Ortiz
+            </div>
+
+            <div className="font-mono text-neutral-400 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#BFFF04] animate-pulse" />
+              <span>{lisbonTime}</span>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1 font-semibold text-neutral-400 hover:text-[#BFFF04]"
+              >
+                <span>Back to top</span>
+                <span>↑</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Giant Background Watermark Text: "Maya Ortiz" (Exact from Screenshot) */}
+          <div className="w-full text-center mt-12 sm:mt-16 -mb-10 sm:-mb-14 pointer-events-none select-none">
+            <span className="text-6xl sm:text-8xl md:text-[140px] lg:text-[195px] font-black tracking-tighter text-[#141416] leading-none block">
+              Maya Ortiz
+            </span>
           </div>
         </div>
       </footer>
