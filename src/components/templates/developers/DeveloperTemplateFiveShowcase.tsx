@@ -551,6 +551,355 @@ export default function DeveloperTemplateFiveShowcase() {
         </section>
 
         {/* ================================================================ */}
+        {/* BENEFITS SECTION: DISCOVER WHY WE STAND OUT */}
+        {/* MATCHING REFERENCE SCREENSHOT (Design Systems, Analytics, Framer Expert) */}
+        {/* ================================================================ */}
+        <section id="benefits" className="pt-24 sm:pt-32 pb-16 sm:pb-24 border-t border-neutral-200/70">
+          {/* Centered Heading & Pill */}
+          <div className="text-center max-w-2xl mx-auto px-4">
+            <div className="inline-flex items-center justify-center">
+              <span className="px-4 py-1 rounded-full bg-white border border-neutral-200/90 text-[11px] font-medium text-neutral-600 shadow-2xs">
+                Benefits
+              </span>
+            </div>
+
+            <h2 className="mt-4 text-3xl sm:text-5xl font-serif font-normal tracking-tight text-neutral-950">
+              Discover why we stand out
+            </h2>
+
+            <p className="mt-4 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl mx-auto font-normal">
+              Designing clean, responsive websites that communicate clearly, guide visitors smoothly, and support meaningful business goals.
+            </p>
+          </div>
+
+          {/* 3-Column Feature Cards Grid */}
+          <div className="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            {/* ------------------------------------------------------------ */}
+            {/* CARD 1: Clear design systems */}
+            {/* ------------------------------------------------------------ */}
+            <div className="group rounded-[32px] bg-white border border-neutral-200/80 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-neutral-300 transition-all duration-300 relative">
+              {/* Visual Top Preview (Canvas / Component Variants Mockup) */}
+              <div className="relative h-[230px] w-full rounded-2xl bg-[#FBFBFC] border border-neutral-200/60 overflow-hidden flex items-center justify-center p-4 select-none">
+                {/* Floating Left Vertical Toolbar */}
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-xs rounded-2xl border border-neutral-200/80 shadow-md p-1.5 flex flex-col items-center gap-3 w-10 z-20">
+                  {/* Active Pointer Tool */}
+                  <div className="w-7 h-7 rounded-lg bg-neutral-100 flex items-center justify-center text-neutral-900 shadow-2xs">
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
+                      <path d="M4 2l16 11-8.5 1.5L8 22 4 2z" />
+                    </svg>
+                  </div>
+                  {/* Wand / Sparkle Tool */}
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-neutral-900 transition-colors">
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current stroke-2">
+                      <path d="M12 2v4m0 12v4M2 12h4m12 0h4m-3.5-6.5l-2.5 2.5m-8 8l-2.5 2.5m0-13l2.5 2.5m8 8l2.5 2.5" />
+                    </svg>
+                  </div>
+                  {/* Ellipse Tool */}
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 hover:text-neutral-900 transition-colors">
+                    <div className="w-3.5 h-3.5 rounded-full border-2 border-current" />
+                  </div>
+                  {/* Text 'T' Tool */}
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center text-neutral-400 font-serif font-bold text-sm hover:text-neutral-900 transition-colors">
+                    T
+                  </div>
+                </div>
+
+                {/* Floating Black Pointer Arrow Cursor */}
+                <div className="absolute left-1 top-1/2 -translate-y-12 z-30 pointer-events-none transition-transform duration-500 ease-out group-hover:translate-x-3 group-hover:translate-y-2">
+                  <svg viewBox="0 0 24 24" className="w-6 h-6 fill-black drop-shadow-md stroke-white stroke-[0.8]">
+                    <path d="M4 2l16 11-8.5 1.5L8 22 4 2z" />
+                  </svg>
+                </div>
+
+                {/* Canvas Artboard Box with Corner Resize Handles */}
+                <div className="relative ml-8 w-full max-w-[240px] h-[190px] bg-white rounded-xl border border-neutral-300/80 p-3 shadow-2xs flex flex-col justify-between">
+                  {/* 4 Corner Resize Handles */}
+                  <div className="absolute -top-1 -left-1 w-2 h-2 bg-white border border-neutral-400 rounded-2xs" />
+                  <div className="absolute -top-1 -right-1 w-2 h-2 bg-white border border-neutral-400 rounded-2xs" />
+                  <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-white border border-neutral-400 rounded-2xs" />
+                  <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-neutral-400 rounded-2xs" />
+
+                  {/* Design System Button Variants Stack */}
+                  <div className="space-y-2 pt-1">
+                    {/* Primary Button */}
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center text-[10px] text-neutral-500 shrink-0">
+                        👻
+                      </div>
+                      <div className="px-3.5 py-1.5 rounded-full bg-neutral-200/80 text-neutral-800 text-[11px] font-semibold">
+                        Primary
+                      </div>
+                      <span className="text-[10px] text-neutral-400 font-mono ml-auto">⌘ C</span>
+                    </div>
+
+                    {/* Secondary Button (Selected / Active) */}
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-neutral-900 text-white flex items-center justify-center text-[10px] shrink-0">
+                        👻
+                      </div>
+                      <div className="px-4 py-1.5 rounded-full bg-neutral-950 text-white text-[11px] font-semibold shadow-xs group-hover:scale-102 transition-transform">
+                        Secondary
+                      </div>
+                      <span className="text-[10px] text-neutral-400 font-mono ml-auto">⌘ V</span>
+                    </div>
+
+                    {/* Outline Button */}
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-neutral-100 flex items-center justify-center text-[10px] text-neutral-500 shrink-0">
+                        👻
+                      </div>
+                      <div className="px-3.5 py-1.5 rounded-full border border-neutral-400 text-neutral-800 text-[11px] font-semibold">
+                        Outline
+                      </div>
+                      <span className="text-[10px] text-neutral-300 font-mono ml-auto">⌘ D</span>
+                    </div>
+
+                    {/* Ghost Button */}
+                    <div className="flex items-center gap-2 opacity-50">
+                      <div className="w-6 h-6 rounded-full bg-neutral-50 flex items-center justify-center text-[10px] text-neutral-400 shrink-0">
+                        👻
+                      </div>
+                      <div className="px-3.5 py-1.5 rounded-full text-neutral-400 text-[11px] font-medium">
+                        Ghost
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Soft bottom fade */}
+                <div className="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-[#FBFBFC] to-transparent pointer-events-none" />
+              </div>
+
+              {/* Card Text Content */}
+              <div className="mt-6">
+                <h3 className="text-xl font-semibold text-neutral-950 tracking-tight">
+                  Clear design systems
+                </h3>
+                <p className="mt-2.5 text-sm text-neutral-500 font-normal leading-relaxed">
+                  Elevate your B2B brand with specialized design expertise, enhancing industry presence.
+                </p>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* CARD 2: Websites built to perform */}
+            {/* ------------------------------------------------------------ */}
+            <div className="group rounded-[32px] bg-white border border-neutral-200/80 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-neutral-300 transition-all duration-300 relative">
+              {/* Visual Top Preview (Analytics & Performance Chart) */}
+              <div className="relative h-[230px] w-full rounded-2xl bg-[#FBFBFC] border border-neutral-200/60 overflow-hidden flex flex-col justify-end p-0 select-none">
+                {/* Floating Tooltip Card */}
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-48 bg-white/95 backdrop-blur-xs rounded-xl border border-neutral-200/90 shadow-md p-3.5 z-20 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
+                  <span className="text-[10px] text-neutral-400 font-medium block mb-2">
+                    Aug 3, 2026
+                  </span>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-neutral-400 shrink-0" />
+                        <span className="text-neutral-600 font-normal">Unique Visitors</span>
+                      </div>
+                      <span className="font-semibold text-neutral-950 tabular-nums">9,706</span>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-neutral-700 shrink-0" />
+                        <span className="text-neutral-600 font-normal">Total Pageviews</span>
+                      </div>
+                      <span className="font-semibold text-neutral-950 tabular-nums">6,816</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* SVG Waves & Graph Line Area */}
+                <div className="relative w-full h-36">
+                  <svg viewBox="0 0 300 140" className="w-full h-full" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="waveGradientFront" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.25" />
+                        <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.0" />
+                      </linearGradient>
+                      <linearGradient id="waveGradientBack" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#cbd5e1" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.0" />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Back Wave Line & Fill */}
+                    <path
+                      d="M0 110 Q 50 60, 100 85 T 200 65 T 300 90 L 300 140 L 0 140 Z"
+                      fill="url(#waveGradientBack)"
+                    />
+                    <path
+                      d="M0 110 Q 50 60, 100 85 T 200 65 T 300 90"
+                      fill="none"
+                      stroke="#cbd5e1"
+                      strokeWidth="1.5"
+                      strokeDasharray="2 2"
+                    />
+
+                    {/* Front Sharp Performance Trend Line & Fill */}
+                    <path
+                      d="M0 125 L 40 80 L 80 100 L 150 40 L 220 85 L 260 55 L 300 110 L 300 140 L 0 140 Z"
+                      fill="url(#waveGradientFront)"
+                    />
+                    <path
+                      d="M0 125 L 40 80 L 80 100 L 150 40 L 220 85 L 260 55 L 300 110"
+                      fill="none"
+                      stroke="#94a3b8"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+
+                    {/* Circular Data Nodes on Peaks */}
+                    {/* Node 1 */}
+                    <circle cx="40" cy="80" r="5" fill="#FFFFFF" stroke="#64748b" strokeWidth="2" />
+                    <circle cx="40" cy="80" r="2" fill="#64748b" />
+
+                    {/* Peak Node under Tooltip */}
+                    <circle cx="150" cy="40" r="6" fill="#FFFFFF" stroke="#334155" strokeWidth="2.5" />
+                    <circle cx="150" cy="40" r="2.5" fill="#334155" />
+
+                    {/* Node 3 */}
+                    <circle cx="260" cy="55" r="5" fill="#FFFFFF" stroke="#64748b" strokeWidth="2" />
+                    <circle cx="260" cy="55" r="2" fill="#64748b" />
+                  </svg>
+                </div>
+
+                {/* Soft bottom fade */}
+                <div className="absolute bottom-0 inset-x-0 h-6 bg-gradient-to-t from-[#FBFBFC] to-transparent pointer-events-none" />
+              </div>
+
+              {/* Card Text Content */}
+              <div className="mt-6">
+                <h3 className="text-xl font-semibold text-neutral-950 tracking-tight">
+                  Websites built to perform
+                </h3>
+                <p className="mt-2.5 text-sm text-neutral-500 font-normal leading-relaxed">
+                  Dominate search results with our precision-tailored sites designed for top rankings and visibility.
+                </p>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* CARD 3: Framer-ready execution */}
+            {/* ------------------------------------------------------------ */}
+            <div className="group rounded-[32px] bg-white border border-neutral-200/80 p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-neutral-300 transition-all duration-300 relative">
+              {/* Visual Top Preview (Framer Agency Card & Message Notification) */}
+              <div className="relative h-[230px] w-full rounded-2xl bg-[#FBFBFC] border border-neutral-200/60 overflow-hidden p-3.5 select-none flex flex-col justify-between">
+                {/* Top Row: Floating notification pill + Heart bookmark button */}
+                <div className="flex items-center justify-between">
+                  {/* Notification Pill */}
+                  <div className="bg-white/95 backdrop-blur-xs rounded-full border border-neutral-200/90 shadow-2xs px-2.5 py-1 flex items-center gap-2 max-w-max transition-transform group-hover:translate-x-0.5">
+                    <div className="w-5 h-5 rounded-full overflow-hidden shrink-0 relative bg-neutral-200 ring-1 ring-neutral-300">
+                      <Image
+                        src="/images/developers/maya-portrait.jpg"
+                        alt="User"
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-semibold text-neutral-800 leading-tight block">
+                        Just sent you a message!
+                      </span>
+                      <span className="text-[8px] text-neutral-400 font-normal leading-tight block">
+                        45 mins ago
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Heart Bookmark Button */}
+                  <button
+                    type="button"
+                    onClick={() => setIsHeartLiked(!isHeartLiked)}
+                    className={`w-7 h-7 rounded-full bg-white border border-neutral-200/90 shadow-2xs flex items-center justify-center transition-all cursor-pointer ${
+                      isHeartLiked ? "text-rose-500 scale-110" : "text-neutral-400 hover:text-rose-500 hover:scale-105"
+                    }`}
+                    aria-label="Save template"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className={`w-3.5 h-3.5 ${isHeartLiked ? "fill-rose-500 stroke-rose-500" : "fill-none stroke-current stroke-2"}`}
+                    >
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                  </button>
+                </div>
+
+                {/* Framer Agency Card in Center */}
+                <div className="bg-white rounded-xl border border-neutral-200/90 shadow-sm p-3 mt-1.5 transition-transform duration-300 group-hover:-translate-y-0.5">
+                  {/* Badges Row */}
+                  <div className="flex items-center gap-1.5">
+                    <span className="bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold text-[8px] tracking-wider uppercase px-2 py-0.5 rounded-sm">
+                      Available
+                    </span>
+                    <span className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-[8px] tracking-wider uppercase px-2 py-0.5 rounded-sm flex items-center gap-1">
+                      <svg viewBox="0 0 24 24" className="w-2.5 h-2.5 fill-current">
+                        <path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z" />
+                      </svg>
+                      Framer Expert
+                    </span>
+                  </div>
+
+                  {/* Agency Profile */}
+                  <div className="flex items-center gap-2 mt-2">
+                    <div className="w-6 h-6 rounded-full bg-neutral-950 text-white flex items-center justify-center font-serif font-bold text-xs shrink-0 shadow-2xs">
+                      S
+                    </div>
+                    <div>
+                      <span className="text-xs font-bold text-neutral-950 font-sans block leading-tight">
+                        Codify Agency
+                      </span>
+                      <span className="text-[9px] text-neutral-400 font-normal block leading-tight">
+                        ⊙ Los Angeles, CA
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Miniature Portfolio Previews */}
+                  <div className="grid grid-cols-3 gap-1.5 mt-2.5 relative">
+                    <div className="h-8 rounded-sm bg-neutral-900 border border-neutral-700/40 overflow-hidden relative p-1 flex flex-col justify-between">
+                      <div className="w-3 h-0.5 bg-neutral-600 rounded-full" />
+                      <div className="w-full h-3 bg-gradient-to-t from-neutral-800 to-transparent rounded-2xs" />
+                    </div>
+                    <div className="h-8 rounded-sm bg-neutral-900 border border-neutral-700/40 overflow-hidden relative p-1 flex flex-col justify-between">
+                      <div className="w-4 h-0.5 bg-indigo-500 rounded-full" />
+                      <div className="w-full h-3 bg-gradient-to-t from-indigo-950 to-transparent rounded-2xs" />
+                    </div>
+                    <div className="h-8 rounded-sm bg-neutral-900 border border-neutral-700/40 overflow-hidden relative p-1 flex flex-col justify-between">
+                      <div className="w-3 h-0.5 bg-neutral-600 rounded-full" />
+                      <div className="w-full h-3 bg-gradient-to-t from-neutral-800 to-transparent rounded-2xs" />
+                    </div>
+
+                    {/* Floating Accepting Projects Pill */}
+                    <div className="absolute -bottom-1.5 right-0 bg-white/95 backdrop-blur-xs border border-neutral-200/90 shadow-2xs rounded-full px-1.5 py-0.5 flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                      <span className="text-[8px] text-neutral-600 font-medium whitespace-nowrap">
+                        Accepting projects
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Soft bottom fade */}
+                <div className="absolute bottom-0 inset-x-0 h-4 bg-gradient-to-t from-[#FBFBFC] to-transparent pointer-events-none" />
+              </div>
+
+              {/* Card Text Content */}
+              <div className="mt-6">
+                <h3 className="text-xl font-semibold text-neutral-950 tracking-tight">
+                  Framer-ready execution
+                </h3>
+                <p className="mt-2.5 text-sm text-neutral-500 font-normal leading-relaxed">
+                  Expand and flourish with Framer&apos;s innovation and design expertise, propelling your success.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================ */}
         {/* SELECTED PROJECTS SHOWCASE */}
         {/* ================================================================ */}
         <section id="projects" className="pt-24 pb-20 border-t border-neutral-200/70">
