@@ -4,6 +4,7 @@ import DeveloperTemplateOneShowcase from "@/components/templates/developers/Deve
 import DeveloperTemplateTwoShowcase from "@/components/templates/developers/DeveloperTemplateTwoShowcase";
 import DeveloperTemplateThreeShowcase from "@/components/templates/developers/DeveloperTemplateThreeShowcase";
 import DeveloperTemplateFourShowcase from "@/components/templates/developers/DeveloperTemplateFourShowcase";
+import DeveloperTemplateFiveShowcase from "@/components/templates/developers/DeveloperTemplateFiveShowcase";
 
 export function generateStaticParams() {
   return ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].map((id) => ({ id }));
@@ -26,6 +27,9 @@ export default async function DevelopersItIdPage({
   }
   if (id === "4") {
     return <DeveloperTemplateFourShowcase />;
+  }
+  if (id === "5") {
+    return <DeveloperTemplateFiveShowcase />;
   }
   redirect(`/template/developers-it/${id}`);
 }

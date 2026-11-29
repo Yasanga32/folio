@@ -7,6 +7,7 @@ import DeveloperTemplateOneShowcase from "@/components/templates/developers/Deve
 import DeveloperTemplateTwoShowcase from "@/components/templates/developers/DeveloperTemplateTwoShowcase";
 import DeveloperTemplateThreeShowcase from "@/components/templates/developers/DeveloperTemplateThreeShowcase";
 import DeveloperTemplateFourShowcase from "@/components/templates/developers/DeveloperTemplateFourShowcase";
+import DeveloperTemplateFiveShowcase from "@/components/templates/developers/DeveloperTemplateFiveShowcase";
 
 const CATEGORY_NAMES: Record<string, string> = {
   "developers-it": "Developers & IT Professionals",
@@ -63,6 +64,10 @@ export default async function CategoryTemplatePage({
 
   if (category === "developers-it" && id === "4") {
     return <DeveloperTemplateFourShowcase />;
+  }
+
+  if (category === "developers-it" && id === "5") {
+    return <DeveloperTemplateFiveShowcase />;
   }
 
   return (
