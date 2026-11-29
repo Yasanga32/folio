@@ -266,6 +266,7 @@ export default function DeveloperTemplateFiveShowcase() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isHeartLiked, setIsHeartLiked] = useState(false);
 
   // Typewriter text state
   const [wordIndex, setWordIndex] = useState(0);
