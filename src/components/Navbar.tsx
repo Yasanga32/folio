@@ -453,7 +453,9 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
     pathname === "/template/photography/5" ||
     pathname === "/template/photography/8" ||
     pathname === "/template/video-editors/1" ||
-    pathname === "/template/video-editors/2";
+    pathname === "/template/video-editors/2" ||
+    pathname === "/template/video-editors/3" ||
+    pathname === "/template/video-editors/7";
   const isTemplateRoute =
     pathname === "/template" || pathname.startsWith("/template/");
 

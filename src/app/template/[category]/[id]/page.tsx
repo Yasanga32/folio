@@ -10,6 +10,11 @@ import DeveloperTemplateFourShowcase from "@/components/templates/developers/Dev
 import DeveloperTemplateFiveShowcase from "@/components/templates/developers/DeveloperTemplateFiveShowcase";
 import VideoEditorTemplateOneShowcase from "@/components/templates/video-editors/VideoEditorTemplateOneShowcase";
 import VideoEditorTemplateTwoShowcase from "@/components/templates/video-editors/VideoEditorTemplateTwoShowcase";
+import VideoEditorTemplateThreeShowcase from "@/components/templates/video-editors/VideoEditorTemplateThreeShowcase";
+import VideoEditorTemplateFourShowcase from "@/components/templates/video-editors/VideoEditorTemplateFourShowcase";
+import VideoEditorTemplateFiveShowcase from "@/components/templates/video-editors/VideoEditorTemplateFiveShowcase";
+import VideoEditorTemplateSixShowcase from "@/components/templates/video-editors/VideoEditorTemplateSixShowcase";
+import VideoEditorTemplateSevenShowcase from "@/components/templates/video-editors/VideoEditorTemplateSevenShowcase";
 
 const CATEGORY_NAMES: Record<string, string> = {
   "developers-it": "Developers & IT Professionals",
@@ -79,6 +84,26 @@ export default async function CategoryTemplatePage({
 
   if (category === "video-editors" && id === "2") {
     return <VideoEditorTemplateTwoShowcase />;
+  }
+
+  if (category === "video-editors" && id === "3") {
+    return <VideoEditorTemplateThreeShowcase />;
+  }
+
+  if (category === "video-editors" && id === "4") {
+    return <VideoEditorTemplateFourShowcase />;
+  }
+
+  if (category === "video-editors" && id === "5") {
+    return <VideoEditorTemplateFiveShowcase />;
+  }
+
+  if (category === "video-editors" && id === "6") {
+    return <VideoEditorTemplateSixShowcase />;
+  }
+
+  if (category === "video-editors" && id === "7") {
+    return <VideoEditorTemplateSevenShowcase />;
   }
 
   return (
