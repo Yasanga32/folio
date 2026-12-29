@@ -163,6 +163,7 @@ const TYPED_WORDS = [
 /* --- Case Studies Data --- */
 interface Project {
   id: string;
+  name: string;
   title: string;
   client: string;
   year: string;
@@ -175,52 +176,82 @@ interface Project {
 
 const PROJECTS_DATA: Project[] = [
   {
-    id: "agentify",
-    title: "Agentify AI Workspace",
-    client: "Agentify Labs",
+    id: "brandora",
+    name: "Brandora",
+    title: "Brandora Design Collective",
+    client: "Brandora Studio",
     year: "2025",
-    category: "Brand & Web Application",
-    headline: "Autonomous agent execution suite for software teams",
+    category: "Brand & Digital Experience",
+    headline: "Design Better, Faster, Smarter for high-growth ventures",
     description:
-      "Crafted full identity system, dark mode design tokens, and a spatial node canvas for multi-agent workflows. Doubled user activation rates within the first 6 weeks.",
-    metrics: "2.4x Activation · $16M Series A",
-    image: "/images/developers/athos/cards/case-ai.jpg",
+      "Created an all-encompassing identity system, warm photography direction, and an interactive Framer website designed for modern creative teams and ambitious founders.",
+    metrics: "3.2x Conversion · $8M Seed",
+    image: "/images/developers/sevora/brandora-studio.jpg",
+  },
+  {
+    id: "nivora",
+    name: "Nivora",
+    title: "Nivora Fashion & Culture",
+    client: "Nivora Global",
+    year: "2025",
+    category: "Editorial & Digital Storefront",
+    headline: "Design For Everyone — Bold typographic ecommerce platform",
+    description:
+      "Architected a high-contrast editorial digital storefront with custom typography, iridescent gradients, immersive hover interactions, and sub-second page transitions.",
+    metrics: "+185% Engagement · Paris Fashion Week",
+    image: "/images/developers/sevora/nivora-portrait.jpg",
+  },
+  {
+    id: "codify",
+    name: "Codify",
+    title: "Codify Agency Platform",
+    client: "Codify Agency",
+    year: "2024",
+    category: "Agency Brand & Systems",
+    headline: "Elevating Your Brand with Innovative Design and Next.js Architecture",
+    description:
+      "Reimagined agency identity, multi-page showcase portfolio, and custom proposal client portal with real-time project estimate calculators.",
+    metrics: "45+ Enterprise Clients · Los Angeles",
+    image: "/images/optic-service-1.jpg",
+  },
+  {
+    id: "neutra",
+    name: "Neutra",
+    title: "Neutra Software Systems",
+    client: "Neutra Labs",
+    year: "2024",
+    category: "Enterprise Brand & 3D Web",
+    headline: "Design for ambitious software companies leading category disruption",
+    description:
+      "Blended 3D reflective chrome visualizations with a restrained, dark editorial interface, increasing enterprise demo request conversion by 140%.",
+    metrics: "140% Demo Requests · $22M Series B",
+    image: "/images/developers/sevora/neutra-chrome.jpg",
+  },
+  {
+    id: "snapkit",
+    name: "Snapkit",
+    title: "Snapkit Marketplace",
+    client: "Snapkit Digital",
+    year: "2024",
+    category: "Digital Products & Marketplace",
+    headline: "Premium Templates for Next, Framer & Figma",
+    description:
+      "Designed an intuitive, high-speed digital asset store with live component previews, instant code copy snippets, and seamless Stripe billing.",
+    metrics: "12,000+ Downloads · Top 3 ProductHunt",
+    image: "/images/developers/athos/cards/case-ecommerce.jpg",
   },
   {
     id: "todofusion",
+    name: "Todofusion",
     title: "TodoFusion Productivity OS",
-    client: "Fusion Technologies",
+    client: "TodoFusion Inc.",
     year: "2024",
-    category: "Product & Interaction Design",
-    headline: "Minimalist task velocity platform with keyboard-first navigation",
+    category: "SaaS Product Design",
+    headline: "Boost Your Productivity with keyboard-first task velocity",
     description:
-      "Designed an ultra-clean, distraction-free interface with millisecond command palette shortcuts and fluid Framer Motion micro-interactions.",
+      "Engineered an ultra-clean, spatial task management suite with custom shortcuts, ambient gradient widgets, and real-time collaboration canvas.",
     metrics: "60k+ MAU · 4.9 App Store",
     image: "/images/developers/athos/cards/case-streaming.jpg",
-  },
-  {
-    id: "nexusai",
-    title: "Nexus AI Engine",
-    client: "Nexus Research",
-    year: "2024",
-    category: "Developer Portal & Docs",
-    headline: "High-performance inference platform and interactive model playground",
-    description:
-      "Structured documentation architecture, responsive code playground components, and a modular token system tailored for AI researchers and engineers.",
-    metrics: "99.99% Reliability · 35k Stars",
-    image: "/images/developers/athos/cards/case-banking.jpg",
-  },
-  {
-    id: "flexify",
-    title: "Flexify Design Token Hub",
-    client: "Flexify Studio",
-    year: "2023",
-    category: "Design System & Visual CMS",
-    headline: "Continuous design token synchronization between Figma and Next.js",
-    description:
-      "Engineered automated token pipelines and high-converting marketing landing pages with interactive live preview demos and instant CLI setup.",
-    metrics: "+140% Conversion · YC W23",
-    image: "/images/developers/athos/cards/case-ecommerce.jpg",
   },
 ];
 
@@ -900,65 +931,467 @@ export default function DeveloperTemplateFiveShowcase() {
         </section>
 
         {/* ================================================================ */}
-        {/* SELECTED PROJECTS SHOWCASE */}
+        {/* SELECTED WORK: PROJECTS WITH CLARITY */}
+        {/* MATCHING REFERENCE SCREENSHOT (Brandora, Nivora, Codify, Neutra, Snapkit, Todofusion) */}
         {/* ================================================================ */}
-        <section id="projects" className="pt-24 pb-20 border-t border-neutral-200/70">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-                Selected Works
+        <section id="projects" className="pt-24 sm:pt-32 pb-20 border-t border-neutral-200/70">
+          {/* Centered Heading & Pill */}
+          <div className="text-center max-w-2xl mx-auto px-4 mb-16 sm:mb-20">
+            <div className="inline-flex items-center justify-center">
+              <span className="px-4 py-1 rounded-full bg-white border border-neutral-200/90 text-[11px] font-medium text-neutral-600 shadow-2xs">
+                Selected work
               </span>
-              <h2 className="mt-2 text-3xl sm:text-5xl font-serif font-normal tracking-tight text-neutral-950">
-                Refined digital craft.
-              </h2>
             </div>
-            <p className="mt-4 md:mt-0 text-sm text-neutral-500 max-w-md font-normal">
-              A curated catalog of venture-backed brand identities, high-growth websites, and interactive product platforms.
+
+            <h2 className="mt-4 text-3xl sm:text-5xl font-serif font-normal tracking-tight text-neutral-950">
+              Projects with clarity
+            </h2>
+
+            <p className="mt-4 text-sm sm:text-base text-neutral-600 leading-relaxed max-w-xl mx-auto font-normal">
+              A curated collection of brand, web, and product design work created for modern teams.
             </p>
           </div>
 
+          {/* 2-Column Responsive Projects Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
-            {PROJECTS_DATA.map((project) => (
-              <div
-                key={project.id}
-                onClick={() => setSelectedProject(project)}
-                className="group rounded-3xl bg-[#F7F7F8] border border-neutral-200/80 p-8 sm:p-10 shadow-xs hover:shadow-xl hover:border-neutral-300 transition-all duration-300 flex flex-col justify-between cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs text-neutral-400 font-medium">
-                    <span>{project.category}</span>
-                    <span>{project.year}</span>
+            {/* ------------------------------------------------------------ */}
+            {/* 1. BRANDORA */}
+            {/* ------------------------------------------------------------ */}
+            <div
+              onClick={() => setSelectedProject(PROJECTS_DATA[0])}
+              className="group cursor-pointer flex flex-col select-none"
+            >
+              <div className="rounded-[32px] sm:rounded-[36px] overflow-hidden border border-neutral-200/80 shadow-xs hover:shadow-2xl hover:border-neutral-300 transition-all duration-500 ease-out p-4 sm:p-6 bg-gradient-to-br from-[#fed7aa]/35 via-[#ffedd5]/50 to-[#fecdd3]/30 min-h-[380px] sm:min-h-[440px] flex flex-col justify-between relative">
+                {/* Inner Browser Sheet */}
+                <div className="w-full h-full bg-white rounded-2xl shadow-md border border-neutral-200/80 p-4 sm:p-5 flex flex-col justify-between overflow-hidden relative">
+                  {/* Browser Bar */}
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-neutral-950" />
+                      <span className="font-bold text-xs text-neutral-900 font-sans tracking-tight">Brandora</span>
+                    </div>
+                    <div className="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                      Start project
+                    </div>
                   </div>
 
-                  <h3 className="mt-4 text-2xl sm:text-3xl font-serif font-normal text-neutral-950 group-hover:text-neutral-700 transition-colors">
-                    {project.title}
-                  </h3>
+                  {/* Headline & CTA */}
+                  <div className="my-auto pt-3">
+                    <div className="text-lg sm:text-2xl font-serif font-bold text-neutral-950 leading-tight">
+                      Design Better,
+                      <span className="block font-normal text-neutral-500">Faster, Smarter</span>
+                    </div>
+                    <div className="mt-2.5 inline-block px-3 py-1 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                      Book a call
+                    </div>
 
-                  <p className="mt-3 text-sm text-neutral-600 leading-relaxed font-normal">
-                    {project.headline}
-                  </p>
-
-                  {/* Artwork Preview */}
-                  <div className="mt-6 relative rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-200 shadow-2xs">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                    />
+                    {/* Creative Studio Photo */}
+                    <div className="mt-4 relative w-full h-32 sm:h-44 rounded-xl overflow-hidden bg-neutral-100 shadow-2xs">
+                      <Image
+                        src="/images/developers/sevora/brandora-studio.jpg"
+                        alt="Brandora Studio"
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                    </div>
                   </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-neutral-200/70 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-neutral-900 font-mono">
-                    {project.metrics}
-                  </span>
-                  <span className="text-xs font-semibold text-neutral-900 group-hover:translate-x-1 transition-transform">
-                    View Case Study ↗
-                  </span>
                 </div>
               </div>
-            ))}
+
+              {/* Bottom Label Row */}
+              <div className="mt-4 flex items-center justify-between px-2">
+                <span className="text-base sm:text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                  Brandora
+                </span>
+                <span className="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-semibold">
+                  ↗
+                </span>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* 2. NIVORA */}
+            {/* ------------------------------------------------------------ */}
+            <div
+              onClick={() => setSelectedProject(PROJECTS_DATA[1])}
+              className="group cursor-pointer flex flex-col select-none"
+            >
+              <div className="rounded-[32px] sm:rounded-[36px] overflow-hidden border border-lime-400/50 shadow-xs hover:shadow-2xl hover:border-lime-400 transition-all duration-500 ease-out p-0 bg-gradient-to-br from-[#84cc16] via-[#a3e635] to-[#4ade80] min-h-[380px] sm:min-h-[440px] flex flex-col justify-between relative">
+                {/* Full Bleed Editorial Photo with Green Studio Glow */}
+                <Image
+                  src="/images/developers/sevora/nivora-portrait.jpg"
+                  alt="Nivora Fashion"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out brightness-95 contrast-110"
+                />
+
+                {/* Ambient Dark Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/40 z-10" />
+
+                {/* Inner Content */}
+                <div className="relative z-20 h-full p-6 sm:p-8 flex flex-col justify-between">
+                  {/* Top Bar */}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-white/90 uppercase">
+                      NIVORA
+                    </span>
+                    <span className="text-[10px] text-white/70 tracking-widest font-mono uppercase">
+                      LOOKBOOK 2026
+                    </span>
+                  </div>
+
+                  {/* Center High-Energy Typography */}
+                  <div className="font-sans font-black tracking-tighter text-3xl sm:text-5xl lg:text-6xl text-white uppercase leading-[0.88] my-auto text-center drop-shadow-md">
+                    <div>DESIGN</div>
+                    <div>FOR</div>
+                    <div className="bg-gradient-to-r from-purple-300 via-indigo-200 to-white bg-clip-text text-transparent">
+                      EVERYONE
+                    </div>
+                  </div>
+
+                  {/* Bottom Tagline & CTA */}
+                  <div className="text-center">
+                    <p className="text-[9px] sm:text-[10px] text-neutral-300 tracking-wider font-mono uppercase">
+                      HOME TO ICONIC BRANDS, UNVEILING WHAT YOU WANT TO BE.
+                    </p>
+                    <div className="mt-2.5 inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-[10px] font-semibold border border-white/30 hover:bg-white/30 transition-colors">
+                      EXPLORE LOOKBOOK ↗
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Label Row */}
+              <div className="mt-4 flex items-center justify-between px-2">
+                <span className="text-base sm:text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                  Nivora
+                </span>
+                <span className="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-semibold">
+                  ↗
+                </span>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* 3. CODIFY */}
+            {/* ------------------------------------------------------------ */}
+            <div
+              onClick={() => setSelectedProject(PROJECTS_DATA[2])}
+              className="group cursor-pointer flex flex-col select-none"
+            >
+              <div className="rounded-[32px] sm:rounded-[36px] overflow-hidden border border-[#244734] shadow-xs hover:shadow-2xl hover:border-emerald-700/60 transition-all duration-500 ease-out p-4 sm:p-6 bg-[#183023] min-h-[380px] sm:min-h-[440px] flex flex-col justify-between relative">
+                {/* Inner Website Sheet */}
+                <div className="w-full h-full bg-white rounded-2xl shadow-md border border-neutral-200/80 p-4 sm:p-5 flex flex-col justify-between overflow-hidden relative">
+                  {/* Top Bar */}
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-4 h-4 rounded-full bg-neutral-950 text-white flex items-center justify-center text-[9px] font-serif font-bold">
+                        S
+                      </div>
+                      <span className="font-bold text-xs text-neutral-900 font-sans">Codify</span>
+                    </div>
+                    <div className="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                      Schedule a call
+                    </div>
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="my-auto pt-3 text-center">
+                    <h4 className="text-base sm:text-xl font-serif font-bold text-neutral-950 leading-tight">
+                      Elevating Your Brand with Innovative Design
+                    </h4>
+                    <p className="text-[10px] text-neutral-500 mt-1 max-w-xs mx-auto">
+                      High-impact digital identities and web applications crafted for ambitious founders.
+                    </p>
+
+                    <div className="mt-2.5 flex items-center justify-center gap-2">
+                      <span className="px-3 py-1 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                        Schedule a call
+                      </span>
+                      <span className="px-3 py-1 rounded-full border border-neutral-300 text-neutral-700 text-[9px] font-semibold">
+                        View work
+                      </span>
+                    </div>
+
+                    {/* 4 Multi-Card Gallery Row */}
+                    <div className="mt-4 grid grid-cols-4 gap-1.5">
+                      <div className="h-16 sm:h-20 rounded-lg bg-neutral-100 overflow-hidden relative border border-neutral-200/70">
+                        <Image
+                          src="/images/optic-service-1.jpg"
+                          alt="Stationery"
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="h-16 sm:h-20 rounded-lg bg-neutral-100 overflow-hidden relative border border-neutral-200/70">
+                        <Image
+                          src="/images/optic-service-2.jpg"
+                          alt="Packaging"
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="h-16 sm:h-20 rounded-lg bg-neutral-900 overflow-hidden relative border border-neutral-800 p-1 flex flex-col justify-between">
+                        <span className="w-2 h-0.5 bg-indigo-500 rounded-full" />
+                        <div className="w-full h-8 bg-gradient-to-t from-indigo-900/60 to-transparent rounded-xs" />
+                      </div>
+                      <div className="h-16 sm:h-20 rounded-lg bg-lime-100 overflow-hidden relative border border-lime-200 p-1 flex items-center justify-center">
+                        <span className="text-[10px] font-bold text-lime-900 font-mono">POSTER</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Label Row */}
+              <div className="mt-4 flex items-center justify-between px-2">
+                <span className="text-base sm:text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                  Codify
+                </span>
+                <span className="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-semibold">
+                  ↗
+                </span>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* 4. NEUTRA */}
+            {/* ------------------------------------------------------------ */}
+            <div
+              onClick={() => setSelectedProject(PROJECTS_DATA[3])}
+              className="group cursor-pointer flex flex-col select-none"
+            >
+              <div className="rounded-[32px] sm:rounded-[36px] overflow-hidden border border-neutral-800 shadow-xs hover:shadow-2xl hover:border-neutral-700 transition-all duration-500 ease-out p-4 sm:p-6 bg-[#16171b] min-h-[380px] sm:min-h-[440px] flex flex-col justify-between relative">
+                {/* Inner Browser Sheet */}
+                <div className="w-full h-full bg-white rounded-2xl shadow-md border border-neutral-200/70 p-4 sm:p-5 flex flex-col justify-between overflow-hidden relative">
+                  {/* Browser Bar */}
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-xs text-neutral-900 font-sans tracking-tight">Neutra</span>
+                      <span className="text-[9px] text-neutral-400">· Systems</span>
+                    </div>
+                    <div className="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                      Start project
+                    </div>
+                  </div>
+
+                  {/* Dark Hero Banner with 3D Chrome Floating Shapes */}
+                  <div className="my-auto pt-3">
+                    <div className="bg-[#1c1d22] rounded-xl p-4 sm:p-5 text-white relative overflow-hidden flex items-center justify-between min-h-[140px] sm:min-h-[170px]">
+                      {/* Left Text */}
+                      <div className="relative z-10 max-w-[170px] sm:max-w-[210px]">
+                        <h4 className="text-sm sm:text-base font-bold text-white leading-snug">
+                          Design for ambitious software companies
+                        </h4>
+                        <p className="text-[9px] text-neutral-400 mt-1.5 leading-relaxed">
+                          Building category-defining digital identities.
+                        </p>
+                        <div className="mt-2.5 inline-block px-2.5 py-1 rounded-md bg-orange-500 text-white text-[9px] font-semibold shadow-xs">
+                          Book a call ↗
+                        </div>
+                      </div>
+
+                      {/* 3D Chrome Sculpture Artwork */}
+                      <div className="absolute right-0 top-0 bottom-0 w-1/2 overflow-hidden">
+                        <Image
+                          src="/images/developers/sevora/neutra-chrome.jpg"
+                          alt="Neutra 3D Chrome"
+                          fill
+                          className="object-cover object-right group-hover:scale-105 transition-transform duration-700 ease-out"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Bottom Preview */}
+                    <div className="mt-3 text-center">
+                      <span className="text-[10px] font-bold text-neutral-800">
+                        Uncover Our Distinct Features
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Label Row */}
+              <div className="mt-4 flex items-center justify-between px-2">
+                <span className="text-base sm:text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                  Neutra
+                </span>
+                <span className="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-semibold">
+                  ↗
+                </span>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* 5. SNAPKIT */}
+            {/* ------------------------------------------------------------ */}
+            <div
+              onClick={() => setSelectedProject(PROJECTS_DATA[4])}
+              className="group cursor-pointer flex flex-col select-none"
+            >
+              <div className="rounded-[32px] sm:rounded-[36px] overflow-hidden border border-neutral-800 shadow-xs hover:shadow-2xl hover:border-neutral-700 transition-all duration-500 ease-out p-4 sm:p-6 bg-[#0f1013] min-h-[380px] sm:min-h-[440px] flex flex-col justify-between relative">
+                {/* Inner Marketplace Sheet */}
+                <div className="w-full h-full bg-white rounded-2xl shadow-md border border-neutral-200/70 p-4 sm:p-5 flex flex-col justify-between overflow-hidden relative">
+                  {/* Top Bar */}
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-xs text-neutral-900 font-sans">Snapkit</span>
+                    </div>
+                    <div className="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                      Sign In
+                    </div>
+                  </div>
+
+                  {/* Centered Hero with Framing Brackets */}
+                  <div className="my-auto pt-2 text-center">
+                    <div className="inline-block relative px-4 py-1">
+                      <span className="absolute -top-1 -left-1 text-xs text-neutral-400 font-mono">┌</span>
+                      <span className="absolute -top-1 -right-1 text-xs text-neutral-400 font-mono">┐</span>
+                      <span className="absolute -bottom-1 -left-1 text-xs text-neutral-400 font-mono">└</span>
+                      <span className="absolute -bottom-1 -right-1 text-xs text-neutral-400 font-mono">┘</span>
+
+                      <h4 className="text-xs sm:text-base font-bold text-neutral-950 leading-tight">
+                        Premium Templates for Next, Framer &amp; Figma
+                      </h4>
+                    </div>
+
+                    <p className="text-[9px] text-neutral-500 mt-1.5">
+                      High-conversion design templates built for modern makers.
+                    </p>
+
+                    <div className="mt-2 inline-block px-3 py-1 rounded-full bg-neutral-950 text-white text-[9px] font-semibold">
+                      Browse all templates
+                    </div>
+
+                    {/* Framer Templates Grid Preview */}
+                    <div className="mt-3.5 pt-2.5 border-t border-neutral-100">
+                      <div className="text-[9px] font-semibold text-neutral-400 text-left mb-1.5">
+                        Framer Templates
+                      </div>
+                      <div className="grid grid-cols-4 gap-1.5">
+                        <div className="h-14 rounded-md bg-neutral-900 p-1 flex flex-col justify-between border border-neutral-800">
+                          <span className="w-2 h-0.5 bg-neutral-600 rounded-full" />
+                          <div className="w-full h-4 bg-gradient-to-t from-neutral-800 to-transparent rounded-2xs" />
+                        </div>
+                        <div className="h-14 rounded-md bg-neutral-900 p-1 flex flex-col justify-between border border-neutral-800">
+                          <span className="w-3 h-0.5 bg-indigo-500 rounded-full" />
+                          <div className="w-full h-4 bg-gradient-to-t from-indigo-950 to-transparent rounded-2xs" />
+                        </div>
+                        <div className="h-14 rounded-md bg-neutral-900 p-1 flex flex-col justify-between border border-neutral-800">
+                          <span className="w-2 h-0.5 bg-neutral-600 rounded-full" />
+                          <div className="w-full h-4 bg-gradient-to-t from-neutral-800 to-transparent rounded-2xs" />
+                        </div>
+                        <div className="h-14 rounded-md bg-neutral-900 p-1 flex flex-col justify-between border border-neutral-800">
+                          <span className="w-3 h-0.5 bg-purple-500 rounded-full" />
+                          <div className="w-full h-4 bg-gradient-to-t from-purple-950 to-transparent rounded-2xs" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Label Row */}
+              <div className="mt-4 flex items-center justify-between px-2">
+                <span className="text-base sm:text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                  Snapkit
+                </span>
+                <span className="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-semibold">
+                  ↗
+                </span>
+              </div>
+            </div>
+
+            {/* ------------------------------------------------------------ */}
+            {/* 6. TODOFUSION */}
+            {/* ------------------------------------------------------------ */}
+            <div
+              onClick={() => setSelectedProject(PROJECTS_DATA[5])}
+              className="group cursor-pointer flex flex-col select-none"
+            >
+              <div className="rounded-[32px] sm:rounded-[36px] overflow-hidden border border-indigo-200/60 shadow-xs hover:shadow-2xl hover:border-indigo-300 transition-all duration-500 ease-out p-4 sm:p-6 bg-gradient-to-br from-[#ede9fe] via-[#f5f3ff] to-[#e0e7ff] min-h-[380px] sm:min-h-[440px] flex flex-col justify-between relative">
+                {/* Inner SaaS Sheet */}
+                <div className="w-full h-full bg-white rounded-2xl shadow-md border border-neutral-200/70 p-4 sm:p-5 flex flex-col justify-between overflow-hidden relative">
+                  {/* Top Bar */}
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-3.5 h-3.5 rounded-sm bg-indigo-600 flex items-center justify-center text-[8px] text-white font-bold">
+                        T
+                      </div>
+                      <span className="font-bold text-xs text-neutral-900 font-sans">TodoFusion</span>
+                    </div>
+                    <div className="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[9px] font-semibold">
+                      Start Free
+                    </div>
+                  </div>
+
+                  {/* Headline */}
+                  <div className="my-auto pt-2 text-center">
+                    <h4 className="text-xs sm:text-base font-bold text-neutral-950 leading-tight">
+                      Boost Your Productivity with{" "}
+                      <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                        TodoFusion
+                      </span>
+                    </h4>
+                    <p className="text-[9px] text-neutral-500 mt-1 max-w-xs mx-auto">
+                      Streamline workflows with keyboard-first task velocity and spatial boards.
+                    </p>
+
+                    <div className="mt-2 inline-block px-3 py-1 rounded-full bg-indigo-600 text-white text-[9px] font-semibold shadow-xs">
+                      Try Free
+                    </div>
+
+                    {/* Floating SaaS Dashboard Mockup Window */}
+                    <div className="mt-3 bg-neutral-50 rounded-xl border border-neutral-200/80 p-2.5 shadow-sm text-left">
+                      {/* Window Traffic Dots */}
+                      <div className="flex items-center gap-1 mb-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      </div>
+
+                      <div className="grid grid-cols-12 gap-2 items-center">
+                        {/* Sidebar mini */}
+                        <div className="col-span-3 space-y-1">
+                          <div className="h-2 w-full bg-neutral-200 rounded-2xs" />
+                          <div className="h-2 w-3/4 bg-neutral-200 rounded-2xs" />
+                          <div className="h-2 w-4/5 bg-neutral-200 rounded-2xs" />
+                        </div>
+
+                        {/* Task list */}
+                        <div className="col-span-5 space-y-1">
+                          <div className="flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-2xs bg-indigo-500" />
+                            <div className="h-2 w-full bg-indigo-100 rounded-2xs" />
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-2xs bg-neutral-300" />
+                            <div className="h-2 w-3/4 bg-neutral-200 rounded-2xs" />
+                          </div>
+                        </div>
+
+                        {/* Right Widget */}
+                        <div className="col-span-4 bg-neutral-900 rounded-lg p-1.5 text-[7px] text-white font-mono">
+                          <div className="text-neutral-400 text-[6px]">Analytics</div>
+                          <div className="font-bold text-emerald-400">+148%</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Label Row */}
+              <div className="mt-4 flex items-center justify-between px-2">
+                <span className="text-base sm:text-lg font-medium text-neutral-900 group-hover:text-black transition-colors">
+                  Todofusion
+                </span>
+                <span className="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-semibold">
+                  ↗
+                </span>
+              </div>
+            </div>
           </div>
         </section>
 

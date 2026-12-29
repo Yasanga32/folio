@@ -8,6 +8,8 @@ import DeveloperTemplateTwoShowcase from "@/components/templates/developers/Deve
 import DeveloperTemplateThreeShowcase from "@/components/templates/developers/DeveloperTemplateThreeShowcase";
 import DeveloperTemplateFourShowcase from "@/components/templates/developers/DeveloperTemplateFourShowcase";
 import DeveloperTemplateFiveShowcase from "@/components/templates/developers/DeveloperTemplateFiveShowcase";
+import VideoEditorTemplateOneShowcase from "@/components/templates/video-editors/VideoEditorTemplateOneShowcase";
+import VideoEditorTemplateTwoShowcase from "@/components/templates/video-editors/VideoEditorTemplateTwoShowcase";
 
 const CATEGORY_NAMES: Record<string, string> = {
   "developers-it": "Developers & IT Professionals",
@@ -16,6 +18,7 @@ const CATEGORY_NAMES: Record<string, string> = {
   "ui-ux-designers": "UI/UX Designers",
   "freelancers-consultants": "Freelancers & Consultants",
   "videographers-filmmakers": "Videographers & Filmmakers",
+  "video-editors": "Video Editors",
   "artists-illustrators": "Artists & Illustrators",
   "fashion-designers-stylists": "Fashion Designers & Stylists",
   "models-actors": "Models & Actors",
@@ -68,6 +71,14 @@ export default async function CategoryTemplatePage({
 
   if (category === "developers-it" && id === "5") {
     return <DeveloperTemplateFiveShowcase />;
+  }
+
+  if (category === "video-editors" && id === "1") {
+    return <VideoEditorTemplateOneShowcase />;
+  }
+
+  if (category === "video-editors" && id === "2") {
+    return <VideoEditorTemplateTwoShowcase />;
   }
 
   return (

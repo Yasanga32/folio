@@ -11,6 +11,7 @@ const CATEGORY_NAMES: Record<string, string> = {
   "ui-ux-designers": "UI/UX Designers",
   "freelancers-consultants": "Freelancers & Consultants",
   "videographers-filmmakers": "Videographers & Filmmakers",
+  "video-editors": "Video Editors",
   "artists-illustrators": "Artists & Illustrators",
   "fashion-designers-stylists": "Fashion Designers & Stylists",
   "models-actors": "Models & Actors",
