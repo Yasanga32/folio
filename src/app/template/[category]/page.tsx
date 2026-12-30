@@ -40,6 +40,9 @@ export default async function CategoryTemplatesIndexPage({
     notFound();
   }
 
+  const ids = category === "video-editors" ? [...TEMPLATE_IDS, 11] : TEMPLATE_IDS;
+  const maxId = ids[ids.length - 1];
+
   return (
     <div className="min-h-screen flex flex-col bg-[#f5f5f7] relative">
       <Navbar />
@@ -49,15 +52,15 @@ export default async function CategoryTemplatesIndexPage({
           {categoryName} Endpoints
         </span>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.08]">
-          {categoryName} Templates (1–10)
+          {categoryName} Templates (1–{maxId})
         </h1>
         <p className="mt-4 text-neutral-600 text-base sm:text-lg max-w-xl">
-          Choose any {categoryName} template endpoint from 1 to 10 below or from
-          the Template dropdown in the navigation bar.
+          Choose any {categoryName} template endpoint from 1 to {maxId} below or
+          from the Template dropdown in the navigation bar.
         </p>
 
         <div className="mt-10 grid grid-cols-2 sm:grid-cols-5 gap-3 w-full max-w-2xl">
-          {TEMPLATE_IDS.map((num) => (
+          {ids.map((num) => (
             <Link
               key={num}
               href={`/template/${category}/${num}`}

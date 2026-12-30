@@ -15,6 +15,10 @@ import VideoEditorTemplateFourShowcase from "@/components/templates/video-editor
 import VideoEditorTemplateFiveShowcase from "@/components/templates/video-editors/VideoEditorTemplateFiveShowcase";
 import VideoEditorTemplateSixShowcase from "@/components/templates/video-editors/VideoEditorTemplateSixShowcase";
 import VideoEditorTemplateSevenShowcase from "@/components/templates/video-editors/VideoEditorTemplateSevenShowcase";
+import VideoEditorTemplateEightShowcase from "@/components/templates/video-editors/VideoEditorTemplateEightShowcase";
+import VideoEditorTemplateNineShowcase from "@/components/templates/video-editors/VideoEditorTemplateNineShowcase";
+import VideoEditorTemplateTenShowcase from "@/components/templates/video-editors/VideoEditorTemplateTenShowcase";
+import VideoEditorTemplateElevenShowcase from "@/components/templates/video-editors/VideoEditorTemplateElevenShowcase";
 
 const CATEGORY_NAMES: Record<string, string> = {
   "developers-it": "Developers & IT Professionals",
@@ -36,10 +40,16 @@ const CATEGORY_NAMES: Record<string, string> = {
 
 const TEMPLATE_IDS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
 
+function getTemplateIdsForCategory(category: string): string[] {
+  return category === "video-editors"
+    ? [...TEMPLATE_IDS, "11"]
+    : TEMPLATE_IDS;
+}
+
 export function generateStaticParams() {
   const params: { category: string; id: string }[] = [];
   for (const category of Object.keys(CATEGORY_NAMES)) {
-    for (const id of TEMPLATE_IDS) {
+    for (const id of getTemplateIdsForCategory(category)) {
       params.push({ category, id });
     }
   }
@@ -53,8 +63,9 @@ export default async function CategoryTemplatePage({
 }) {
   const { category, id } = await params;
   const categoryName = CATEGORY_NAMES[category];
+  const validIds = getTemplateIdsForCategory(category);
 
-  if (!categoryName || !TEMPLATE_IDS.includes(id)) {
+  if (!categoryName || !validIds.includes(id)) {
     notFound();
   }
 
@@ -104,6 +115,22 @@ export default async function CategoryTemplatePage({
 
   if (category === "video-editors" && id === "7") {
     return <VideoEditorTemplateSevenShowcase />;
+  }
+
+  if (category === "video-editors" && id === "8") {
+    return <VideoEditorTemplateEightShowcase />;
+  }
+
+  if (category === "video-editors" && id === "9") {
+    return <VideoEditorTemplateNineShowcase />;
+  }
+
+  if (category === "video-editors" && id === "10") {
+    return <VideoEditorTemplateTenShowcase />;
+  }
+
+  if (category === "video-editors" && id === "11") {
+    return <VideoEditorTemplateElevenShowcase />;
   }
 
   return (

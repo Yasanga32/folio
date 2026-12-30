@@ -85,7 +85,7 @@ const TEMPLATE_CATEGORIES: TemplateCategory[] = [
     name: "Video Editors",
     shortName: "Video Editors",
     slug: "video-editors",
-    badge: "10 Templates",
+    badge: "11 Templates",
     href: "/template/video-editors",
     hasSubmenu: true,
   },
@@ -455,7 +455,9 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
     pathname === "/template/video-editors/1" ||
     pathname === "/template/video-editors/2" ||
     pathname === "/template/video-editors/3" ||
-    pathname === "/template/video-editors/7";
+    pathname === "/template/video-editors/7" ||
+    pathname === "/template/video-editors/9" ||
+    pathname === "/template/video-editors/11";
   const isTemplateRoute =
     pathname === "/template" || pathname.startsWith("/template/");
 
@@ -839,7 +841,10 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
                               </div>
 
                               <div className="space-y-0.5">
-                                {TEMPLATE_NUMBERS.map((num) => {
+                                {(activeCategory.slug === "video-editors"
+                                  ? [...TEMPLATE_NUMBERS, 11]
+                                  : TEMPLATE_NUMBERS
+                                ).map((num) => {
                                   const href = `/template/${activeCategory.slug}/${num}`;
                                   const isItemActive = pathname === href;
                                   return (
@@ -1089,7 +1094,10 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
                             {isExpanded && (
                               <div className="pl-2 pt-1 pb-1 space-y-2">
                                 <div className="grid grid-cols-5 gap-1.5">
-                                  {TEMPLATE_NUMBERS.map((num) => {
+                                  {(cat.slug === "video-editors"
+                                    ? [...TEMPLATE_NUMBERS, 11]
+                                    : TEMPLATE_NUMBERS
+                                  ).map((num) => {
                                     const href = `/template/${cat.slug}/${num}`;
                                     const isItemActive = pathname === href;
                                     return (
