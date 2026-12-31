@@ -482,7 +482,8 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
     pathname === "/template/video-editors/3" ||
     pathname === "/template/video-editors/7" ||
     pathname === "/template/video-editors/9" ||
-    pathname === "/template/video-editors/11";
+    pathname === "/template/video-editors/11" ||
+    pathname === "/template/tattoo-artists/1";
   const isTemplateRoute =
     pathname === "/template" || pathname.startsWith("/template/");
 
