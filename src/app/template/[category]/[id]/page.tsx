@@ -19,6 +19,7 @@ import VideoEditorTemplateEightShowcase from "@/components/templates/video-edito
 import VideoEditorTemplateNineShowcase from "@/components/templates/video-editors/VideoEditorTemplateNineShowcase";
 import VideoEditorTemplateTenShowcase from "@/components/templates/video-editors/VideoEditorTemplateTenShowcase";
 import VideoEditorTemplateElevenShowcase from "@/components/templates/video-editors/VideoEditorTemplateElevenShowcase";
+import VideoEditorTemplateTwelveShowcase from "@/components/templates/video-editors/VideoEditorTemplateTwelveShowcase";
 
 const CATEGORY_NAMES: Record<string, string> = {
   "developers-it": "Developers & IT Professionals",
@@ -42,7 +43,7 @@ const TEMPLATE_IDS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
 
 function getTemplateIdsForCategory(category: string): string[] {
   return category === "video-editors"
-    ? [...TEMPLATE_IDS, "11"]
+    ? [...TEMPLATE_IDS, "11", "12"]
     : TEMPLATE_IDS;
 }
 
@@ -131,6 +132,10 @@ export default async function CategoryTemplatePage({
 
   if (category === "video-editors" && id === "11") {
     return <VideoEditorTemplateElevenShowcase />;
+  }
+
+  if (category === "video-editors" && id === "12") {
+    return <VideoEditorTemplateTwelveShowcase />;
   }
 
   return (
