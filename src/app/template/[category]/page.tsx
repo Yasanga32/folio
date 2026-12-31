@@ -40,7 +40,8 @@ export default async function CategoryTemplatesIndexPage({
     notFound();
   }
 
-  const ids = category === "video-editors" ? [...TEMPLATE_IDS, 11] : TEMPLATE_IDS;
+  const ids =
+    category === "video-editors" ? [...TEMPLATE_IDS, 11, 12] : TEMPLATE_IDS;
   const maxId = ids[ids.length - 1];
 
   return (
