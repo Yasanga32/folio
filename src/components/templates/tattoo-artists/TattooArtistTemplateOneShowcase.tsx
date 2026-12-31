@@ -15,7 +15,7 @@ const inter = Inter({
 /* -------------------------------------------------------------------------- */
 
 const HERO_IMAGE =
-  "https://framerusercontent.com/images/ao6QgJMd7F87yvAcpeErANi8klE.png?width=1693&height=929";
+  "https://framerusercontent.com/images/px9fiRBZLCTmu9j8IXpPuAQJluM.png?width=1024&height=1536";
 
 const STUDIO_VIDEO =
   "https://framerusercontent.com/assets/YlObDnwvf0UC2zh4cleVsTo9pMw.mp4";
@@ -340,15 +340,12 @@ export default function TattooArtistTemplateOneShowcase() {
       />
 
       <style jsx global>{`
-        @keyframes elora-ken-burns {
+        @keyframes elora-marquee-text {
           0% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.06);
+            transform: translateX(0%);
           }
           100% {
-            transform: scale(1);
+            transform: translateX(-50%);
           }
         }
         @keyframes elora-fade-up {
@@ -361,68 +358,63 @@ export default function TattooArtistTemplateOneShowcase() {
             transform: translateY(0);
           }
         }
-        @keyframes elora-line-draw {
-          from {
-            transform: scaleX(0);
-          }
-          to {
-            transform: scaleX(1);
-          }
-        }
-        .elora-ken-burns {
-          animation: elora-ken-burns 22s ease-in-out infinite;
+        .elora-marquee-text {
+          animation: elora-marquee-text 48s linear infinite;
+          will-change: transform;
         }
         .elora-fade-up {
           animation: elora-fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .elora-line-draw {
-          transform-origin: left;
-          animation: elora-line-draw 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
         }
       `}</style>
 
       {/* ------------------------------------------------------------------ */}
       {/*                         ELORA STUDIO NAV                           */}
       {/* ------------------------------------------------------------------ */}
-      <header className="sticky top-0 z-40 bg-[#0a0a0a]/85 backdrop-blur-xl border-b border-white/[0.1]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-black/90 backdrop-blur-md">
+        <div className="max-w-[1480px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+          {/* Stacked Brand Logo */}
           <a
             href="#elora-home"
-            className="text-sm font-semibold uppercase tracking-[0.22em] text-white"
+            className="flex flex-col leading-none text-white group"
           >
-            Elora
+            <span className="text-[20px] font-bold uppercase tracking-[-0.03em]">
+              ELORA
+            </span>
+            <span className="text-[7px] font-semibold uppercase tracking-[0.22em] text-white/90 mt-0.5">
+              TATTOO STUDIO
+            </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.14em] text-[#919191]">
-            {[
-              { label: "Home", href: "#elora-home" },
-              { label: "About", href: "#elora-about" },
-              { label: "Work", href: "#elora-work" },
-              { label: "Services", href: "#elora-services" },
-              { label: "Team", href: "#elora-team" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="hover:text-white transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          {/* Right Links + Split Rectangular White CTA */}
+          <div className="hidden md:flex items-center gap-7">
+            <nav className="flex items-center gap-5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">
+              {[
+                { label: "HOME", href: "#elora-home" },
+                { label: "ABOUT", href: "#elora-about" },
+                { label: "WORK", href: "#elora-work" },
+                { label: "SERVICES", href: "#elora-services" },
+                { label: "TEAM", href: "#elora-team" },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="border-b border-white/75 pb-[2px] hover:border-white hover:opacity-75 transition-all"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
 
-          <div className="hidden lg:flex items-center gap-5 text-xs text-[#919191]">
-            <a
-              href="tel:+1234567890"
-              className="hover:text-white transition-colors tabular-nums"
-            >
-              +1 234 567 890
-            </a>
             <a
               href="#elora-consult"
-              className="px-4 py-2 rounded-full bg-white text-[#0a0a0a] hover:bg-[#d1d1d1] text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors"
+              className="group inline-flex items-stretch bg-white text-black hover:bg-[#e8e8e8] transition-colors h-[38px]"
             >
-              Book a consultation
+              <span className="px-4 flex items-center text-[11px] font-bold uppercase tracking-[0.06em]">
+                Book a consultation
+              </span>
+              <span className="w-[38px] border-l border-black/15 flex items-center justify-center text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
             </a>
           </div>
 
@@ -430,27 +422,27 @@ export default function TattooArtistTemplateOneShowcase() {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle studio menu"
-            className="md:hidden w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white text-sm"
+            className="md:hidden w-9 h-9 border border-white/30 flex items-center justify-center text-white text-sm"
           >
             {mobileMenuOpen ? "✕" : "☰"}
           </button>
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/10 bg-[#0a0a0a] px-6 py-4 flex flex-col gap-3 text-xs uppercase tracking-[0.16em]">
+          <div className="md:hidden border-t border-white/10 bg-black px-6 py-4 flex flex-col gap-3 text-xs font-bold uppercase tracking-[0.14em]">
             {[
-              { label: "Home", href: "#elora-home" },
-              { label: "About", href: "#elora-about" },
-              { label: "Work", href: "#elora-work" },
-              { label: "Services", href: "#elora-services" },
-              { label: "Team", href: "#elora-team" },
-              { label: "Book a consultation", href: "#elora-consult" },
+              { label: "HOME", href: "#elora-home" },
+              { label: "ABOUT", href: "#elora-about" },
+              { label: "WORK", href: "#elora-work" },
+              { label: "SERVICES", href: "#elora-services" },
+              { label: "TEAM", href: "#elora-team" },
+              { label: "BOOK A CONSULTATION", href: "#elora-consult" },
             ].map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 text-[#d1d1d1] hover:text-white"
+                className="py-1.5 text-white/90 hover:text-white"
               >
                 {link.label}
               </a>
@@ -460,80 +452,104 @@ export default function TattooArtistTemplateOneShowcase() {
       </header>
 
       {/* ------------------------------------------------------------------ */}
-      {/*                           HERO SECTION                             */}
+      {/*                HERO SECTION (MOVING TEXT BEHIND PORTRAIT)          */}
       {/* ------------------------------------------------------------------ */}
       <section
         id="elora-home"
-        className="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-black"
+        className="relative min-h-[calc(100vh-72px)] bg-black text-white overflow-hidden flex flex-col justify-between"
       >
-        {/* Full-Bleed Background Artwork with Slow Ken Burns */}
-        <div className="absolute inset-0 pointer-events-none">
-          <img
-            src={HERO_IMAGE}
-            alt="Elora Tattoo Studio"
-            className="w-full h-full object-cover object-center opacity-70 elora-ken-burns"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.22) 45%, rgba(10,10,10,0.92) 100%)",
-            }}
-          />
-        </div>
-
-        {/* Top Manifesto Quote + Social Meta */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-10 sm:pt-14 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
-          <div className="max-w-md elora-fade-up">
-            <p className="text-sm sm:text-[15px] leading-relaxed text-white/90 font-normal">
-              Every line I create carries a piece of who I am. Tattooing is not
-              what I do for a living—it&apos;s what I live for.
-            </p>
-            <div className="mt-3 h-[1px] w-full bg-white/45 elora-line-draw" />
-          </div>
-
-          <div
-            className="flex sm:flex-col items-center sm:items-end gap-4 sm:gap-1.5 text-xs uppercase tracking-[0.14em] text-white/75 elora-fade-up"
-            style={{ animationDelay: "140ms" }}
-          >
-            <a href="#elora-work" className="hover:text-white transition-colors">
-              Instagram
-            </a>
-            <a href="#elora-work" className="hover:text-white transition-colors">
-              Youtube
-            </a>
-          </div>
-        </div>
-
-        {/* Bottom Monumental Wordmark + Location + CTA */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pb-10 sm:pb-14 pt-28">
-          <h1
-            className="text-[13vw] sm:text-[10.5vw] lg:text-[128px] font-medium uppercase tracking-[-0.045em] leading-[0.88] text-white elora-fade-up"
-            style={{ animationDelay: "200ms" }}
-          >
-            Elora
-            <br />
-            tattoo studio
-          </h1>
-
-          <div
-            className="mt-8 pt-6 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 elora-fade-up"
-            style={{ animationDelay: "320ms" }}
-          >
-            <p className="text-xs sm:text-sm uppercase tracking-[0.16em] text-[#d1d1d1]">
-              Based in Manhattan, New York
-            </p>
-
+        {/* Top Row: Left Socials + Center White Square Accent + Right Quote */}
+        <div className="relative z-30 max-w-[1480px] w-full mx-auto px-5 sm:px-8 pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          {/* Left: Stacked Underlined Links */}
+          <div className="md:col-span-4 flex flex-col items-start gap-2 text-[11px] font-bold uppercase tracking-[0.06em] text-white elora-fade-up">
             <a
               href="#elora-work"
-              className="inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.16em] text-white hover:text-[#d1d1d1] transition-colors group"
+              className="border-b border-white/75 pb-[2px] hover:opacity-75 transition-opacity"
             >
-              <span>See work</span>
-              <span className="w-7 h-7 rounded-full border border-white/35 flex items-center justify-center transition-transform group-hover:translate-y-0.5">
-                ↓
-              </span>
+              INSTAGRAM
+            </a>
+            <a
+              href="#elora-work"
+              className="border-b border-white/75 pb-[2px] hover:opacity-75 transition-opacity"
+            >
+              YOUTUBE
+            </a>
+            <a
+              href="tel:+1234567890"
+              className="border-b border-white/75 pb-[2px] hover:opacity-75 transition-opacity tabular-nums"
+            >
+              +1 234 567 890
             </a>
           </div>
+
+          {/* Center-Top Minimal White Square Accent */}
+          <div className="hidden md:flex md:col-span-4 justify-center pt-1">
+            <span className="w-4 h-4 bg-white block" />
+          </div>
+
+          {/* Right: Compact Uppercase Manifesto Quote */}
+          <div
+            className="md:col-span-4 md:flex md:justify-end elora-fade-up"
+            style={{ animationDelay: "120ms" }}
+          >
+            <p className="max-w-[270px] text-[10.5px] sm:text-[11px] font-bold uppercase leading-[1.45] tracking-[0.04em] text-white/95">
+              EVERY LINE I CREATE CARRIES A PIECE OF WHO I AM. TATTOOING IS NOT
+              WHAT I DO FOR A LIVING—IT&apos;S WHAT I LIVE FOR.
+            </p>
+          </div>
+        </div>
+
+        {/* GIANT CONTINUOUSLY MOVING MARQUEE TEXT (BEHIND THE FIGURE) */}
+        <div
+          className="pointer-events-none select-none absolute inset-x-0 top-[54%] -translate-y-1/2 z-10 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="flex whitespace-nowrap w-max elora-marquee-text">
+            {[0, 1, 2, 3].map((i) => (
+              <span
+                key={i}
+                className="text-[20vw] sm:text-[17vw] lg:text-[15.5vw] font-medium uppercase tracking-[-0.03em] leading-none text-white pr-[0.4em]"
+              >
+                ELORA TATTOO STUDIO
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* CENTERED FOREGROUND CUTOUT PORTRAIT (OVER THE MOVING TEXT) */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-[-26%] sm:bottom-[-30%] lg:bottom-[-34%] z-20 flex justify-center items-end h-[128%] sm:h-[138%] lg:h-[148%]">
+          <img
+            src={HERO_IMAGE}
+            alt="Elora Tattoo Studio — Backpiece Artistry"
+            className="h-full w-auto object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+          />
+        </div>
+
+        {/* Bottom Row: Subtle Location (left) + SEE WORK Thumbnail Card (right) */}
+        <div className="relative z-30 max-w-[1480px] w-full mx-auto px-5 sm:px-8 pb-0 pt-28 flex items-end justify-between gap-4">
+          <p className="hidden sm:block pb-6 text-[10px] font-bold uppercase tracking-[0.14em] text-white/60">
+            Based in Manhattan, New York
+          </p>
+
+          {/* Bottom-Right SEE WORK ↗ Preview Card */}
+          <a
+            href="#elora-work"
+            className="group ml-auto w-[180px] sm:w-[220px] bg-black/80 backdrop-blur-sm border-t border-l border-white/15 block overflow-hidden"
+          >
+            <div className="px-3 py-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.06em] text-white">
+              <span>SEE WORK</span>
+              <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            </div>
+            <div className="h-[74px] sm:h-[88px] overflow-hidden bg-[#111]">
+              <img
+                src={ABOUT_GALLERY[1].src}
+                alt="See Elora Tattoo Work"
+                className="w-full h-full object-cover object-center grayscale group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+          </a>
         </div>
       </section>
 
