@@ -13,6 +13,7 @@ const CATEGORY_NAMES: Record<string, string> = {
   "videographers-filmmakers": "Videographers & Filmmakers",
   "video-editors": "Video Editors",
   "artists-illustrators": "Artists & Illustrators",
+  "tattoo-artists": "Tattoo Artists",
   "fashion-designers-stylists": "Fashion Designers & Stylists",
   "models-actors": "Models & Actors",
   "architects-interior-designers": "Architects & Interior Designers",
