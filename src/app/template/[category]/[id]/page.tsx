@@ -21,6 +21,7 @@ import VideoEditorTemplateTenShowcase from "@/components/templates/video-editors
 import VideoEditorTemplateElevenShowcase from "@/components/templates/video-editors/VideoEditorTemplateElevenShowcase";
 import VideoEditorTemplateTwelveShowcase from "@/components/templates/video-editors/VideoEditorTemplateTwelveShowcase";
 import TattooArtistTemplateOneShowcase from "@/components/templates/tattoo-artists/TattooArtistTemplateOneShowcase";
+import TattooArtistTemplateTwoShowcase from "@/components/templates/tattoo-artists/TattooArtistTemplateTwoShowcase";
 
 const CATEGORY_NAMES: Record<string, string> = {
   "developers-it": "Developers & IT Professionals",
@@ -142,6 +143,10 @@ export default async function CategoryTemplatePage({
 
   if (category === "tattoo-artists" && id === "1") {
     return <TattooArtistTemplateOneShowcase />;
+  }
+
+  if (category === "tattoo-artists" && id === "2") {
+    return <TattooArtistTemplateTwoShowcase />;
   }
 
   return (
