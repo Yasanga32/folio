@@ -85,7 +85,7 @@ const TEMPLATE_CATEGORIES: TemplateCategory[] = [
     name: "Video Editors",
     shortName: "Video Editors",
     slug: "video-editors",
-    badge: "11 Templates",
+    badge: "12 Templates",
     href: "/template/video-editors",
     hasSubmenu: true,
   },
@@ -842,7 +842,7 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
 
                               <div className="space-y-0.5">
                                 {(activeCategory.slug === "video-editors"
-                                  ? [...TEMPLATE_NUMBERS, 11]
+                                  ? [...TEMPLATE_NUMBERS, 11, 12]
                                   : TEMPLATE_NUMBERS
                                 ).map((num) => {
                                   const href = `/template/${activeCategory.slug}/${num}`;
@@ -1095,7 +1095,7 @@ export default function Navbar({ dark = false }: { dark?: boolean }) {
                               <div className="pl-2 pt-1 pb-1 space-y-2">
                                 <div className="grid grid-cols-5 gap-1.5">
                                   {(cat.slug === "video-editors"
-                                    ? [...TEMPLATE_NUMBERS, 11]
+                                    ? [...TEMPLATE_NUMBERS, 11, 12]
                                     : TEMPLATE_NUMBERS
                                   ).map((num) => {
                                     const href = `/template/${cat.slug}/${num}`;
