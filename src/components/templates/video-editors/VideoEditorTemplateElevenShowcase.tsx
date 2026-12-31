@@ -24,8 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
 /*                                 ASSET DATA                                 */
 /* -------------------------------------------------------------------------- */
 
-const LOGO_URL =
-  "https://framerusercontent.com/assets/QpfDddBjFsM72TN8u4dbc62WhRk.png";
+const HERO_BG_PORTRAIT =
+  "https://framerusercontent.com/images/jBUWkbET3esjLvhbg0SQ14GcpD4.png?width=3840&height=2200";
 
 const HERO_REEL_CARDS = [
   {
@@ -397,6 +397,7 @@ export default function VideoEditorTemplateElevenShowcase() {
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [selectedWork, setSelectedWork] = useState<
     (typeof FEATURED_WORKS)[number] | null
@@ -460,6 +461,14 @@ export default function VideoEditorTemplateElevenShowcase() {
             transform: translateX(-50%);
           }
         }
+        @keyframes ed-vertical-marquee {
+          0% {
+            transform: translateY(0%);
+          }
+          100% {
+            transform: translateY(-50%);
+          }
+        }
         @keyframes ed-word-up {
           from {
             opacity: 0;
@@ -470,10 +479,10 @@ export default function VideoEditorTemplateElevenShowcase() {
             transform: translateY(0);
           }
         }
-        .ed-marquee {
-          animation: ed-marquee 34s linear infinite;
+        .ed-vertical-marquee {
+          animation: ed-vertical-marquee 26s linear infinite;
         }
-        .ed-marquee:hover {
+        .ed-vertical-marquee:hover {
           animation-play-state: paused;
         }
         .ed-logos-marquee {
@@ -485,169 +494,251 @@ export default function VideoEditorTemplateElevenShowcase() {
       `}</style>
 
       {/* ------------------------------------------------------------------ */}
-      {/*                       EDITORYA TOP NAVBAR                          */}
-      {/* ------------------------------------------------------------------ */}
-      <header className="sticky top-3 z-40 px-4 sm:px-6 pt-3">
-        <div className="max-w-6xl mx-auto rounded-full bg-[#161616]/90 backdrop-blur-xl border border-white/[0.09] px-5 h-15 flex items-center justify-between shadow-[0_12px_40px_rgba(0,0,0,0.55)]">
-          <a
-            href="#ed-top"
-            className="flex items-center gap-2.5 font-bold tracking-tight text-white"
-            style={{ fontFamily: "var(--font-ed-display), sans-serif" }}
-          >
-            <img
-              src={LOGO_URL}
-              alt="Editorya Logo"
-              className="w-7 h-7 rounded-md object-contain"
-            />
-            <span className="text-base tracking-wide">EDITORYA</span>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-7 text-sm text-[#a4a4a4] font-medium">
-            <a href="#ed-about" className="hover:text-white transition-colors">
-              About
-            </a>
-            <a href="#ed-projects" className="hover:text-white transition-colors">
-              Projects
-            </a>
-            <a href="#ed-process" className="hover:text-white transition-colors">
-              Process
-            </a>
-            <a href="#ed-services" className="hover:text-white transition-colors">
-              Services
-            </a>
-            <a href="#ed-pricing" className="hover:text-white transition-colors">
-              Pricing
-            </a>
-            <a href="#ed-faq" className="hover:text-white transition-colors">
-              FAQ
-            </a>
-          </nav>
-
-          <a
-            href="#ed-contact"
-            className="px-5 py-2 rounded-full bg-[#ff3f1e] hover:bg-[#ff5638] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_0_24px_rgba(255,63,30,0.4)]"
-          >
-            Get in touch
-          </a>
-        </div>
-      </header>
-
-      {/* ------------------------------------------------------------------ */}
-      {/*                           HERO SECTION                             */}
+      {/*                HERO SECTION (EXACT SCREENSHOT LAYOUT)              */}
       {/* ------------------------------------------------------------------ */}
       <section
         id="ed-top"
-        className="relative pt-14 sm:pt-20 pb-16 overflow-hidden"
+        className="relative min-h-[calc(100vh-64px)] w-full overflow-hidden flex flex-col justify-between bg-gradient-to-br from-[#4e1206] via-[#8f240e] to-[#c63d19]"
       >
-        {/* Fiery Vermilion Atmospheric Glow */}
-        <div
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[460px] rounded-full opacity-35 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,63,30,0.55) 0%, rgba(166,28,3,0.18) 50%, transparent 75%)",
-          }}
-        />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-          {/* Giant Monospace / Display Watermark Name */}
-          <p
-            className="text-xs sm:text-sm tracking-[0.38em] uppercase text-[#fc826c] font-semibold mb-4 ed-word-up"
-            style={{ fontFamily: "var(--font-ed-mono), monospace" }}
-          >
-            MATEO DIAZ · VIDEO EDITOR
-          </p>
-
-          <h1
-            className="text-4xl sm:text-6xl lg:text-[78px] font-bold tracking-[-0.04em] leading-[1.03] text-white max-w-4xl mx-auto"
-            style={{ fontFamily: "var(--font-ed-display), sans-serif" }}
-          >
-            {["Transform", "Your", "Raw", "Clips", "Into", "Cinematic", "Video."].map(
-              (word, idx) => (
-                <span
-                  key={word}
-                  style={{ animationDelay: `${idx * 70}ms` }}
-                  className={`inline-block mr-[0.24em] ed-word-up ${
-                    word === "Cinematic" || word === "Video."
-                      ? "text-[#ff3f1e]"
-                      : "text-white"
-                  }`}
-                >
-                  {word}
-                </span>
-              )
-            )}
-          </h1>
-
-          {/* Dual CTAs */}
+        {/* Full-Bleed Mateo Diaz Orange-Lit Portrait Backdrop */}
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <img
+            src={HERO_BG_PORTRAIT}
+            alt="Mateo Diaz Portrait"
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Subtle left legibility vignette + warm orange depth */}
           <div
-            className="mt-9 flex flex-wrap items-center justify-center gap-3.5 ed-word-up"
-            style={{ animationDelay: "360ms" }}
-          >
-            <a
-              href="#ed-pricing"
-              className="px-7 py-3.5 rounded-full bg-[#ff3f1e] hover:bg-[#ff5638] text-white text-sm sm:text-base font-semibold transition-all shadow-[0_12px_34px_rgba(255,63,30,0.42)] hover:scale-[1.02]"
-            >
-              Buy Template
-            </a>
-            <a
-              href="#ed-projects"
-              className="px-7 py-3.5 rounded-full bg-[#1b1b1b] hover:bg-[#242424] text-white border border-white/[0.12] text-sm sm:text-base font-semibold transition-all"
-            >
-              View Projects
-            </a>
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(64,14,5,0.72) 0%, rgba(110,24,8,0.18) 38%, rgba(0,0,0,0.06) 65%, rgba(75,16,6,0.35) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-40"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(66,14,5,0.82) 0%, rgba(66,14,5,0.28) 55%, transparent 100%)",
+            }}
+          />
+        </div>
+
+        {/* Floating Top-Right "editors" Pill + Circular Menu Button */}
+        <div className="absolute top-6 right-5 sm:right-10 lg:right-24 z-40">
+          <div className="relative">
+            <div className="inline-flex items-center gap-5 rounded-full bg-black/45 backdrop-blur-xl border border-white/[0.12] pl-5 pr-2 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.38)]">
+              <a
+                href="#ed-top"
+                className="text-lg font-bold tracking-tight text-white lowercase"
+                style={{ fontFamily: "var(--font-ed-display), sans-serif" }}
+              >
+                editors
+              </a>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label="Toggle navigation menu"
+                className="w-9 h-9 rounded-full bg-white hover:bg-[#ffebe6] text-[#111111] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
+              >
+                {menuOpen ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    className="w-4 h-4"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    className="w-4 h-4"
+                  >
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                  </svg>
+                )}
+              </button>
+            </div>
+
+            {menuOpen && (
+              <div className="absolute right-0 mt-2.5 w-52 rounded-2xl bg-[#141414]/95 backdrop-blur-xl border border-white/[0.12] p-2 shadow-2xl">
+                {[
+                  { label: "About Me", href: "#ed-about" },
+                  { label: "Projects", href: "#ed-projects" },
+                  { label: "Process", href: "#ed-process" },
+                  { label: "Services", href: "#ed-services" },
+                  { label: "Pricing", href: "#ed-pricing" },
+                  { label: "FAQ", href: "#ed-faq" },
+                  { label: "Contact", href: "#ed-contact" },
+                ].map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="block px-3.5 py-2 rounded-xl text-sm font-medium text-neutral-200 hover:bg-[#ff3f1e] hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Infinite Vertical Reel Card Marquee */}
-        <div className="mt-14 relative overflow-hidden py-3">
-          <div className="flex gap-4 sm:gap-5 w-max ed-marquee">
+        {/* Right-Side Continuous Vertical Scrolling Carousel */}
+        <div
+          className="hidden lg:block absolute top-0 bottom-0 right-6 xl:right-12 w-[310px] xl:w-[350px] z-20 overflow-hidden py-4"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent 0%, black 12%, black 86%, transparent 100%)",
+            maskImage:
+              "linear-gradient(to bottom, transparent 0%, black 12%, black 86%, transparent 100%)",
+          }}
+        >
+          <div className="flex flex-col gap-4 ed-vertical-marquee">
             {[...HERO_REEL_CARDS, ...HERO_REEL_CARDS].map((card, i) => (
-              <div
+              <a
                 key={`${card.label}-${i}`}
-                className="group relative w-[210px] sm:w-[250px] aspect-[3/4] rounded-[24px] overflow-hidden bg-[#181818] border border-white/[0.09] hover:border-[#ff3f1e]/60 transition-all duration-400 hover:-translate-y-2 shrink-0"
+                href="#ed-projects"
+                className="group relative w-full aspect-[4/4.3] rounded-[6px] overflow-hidden bg-[#1a1210] shadow-[0_18px_40px_rgba(0,0,0,0.45)] shrink-0 block"
               >
                 <img
                   src={card.src}
                   alt={card.label}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/15" />
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3.5">
                   <span className="text-xs font-semibold text-white">
                     {card.label}
                   </span>
                   <span
-                    className="px-2 py-0.5 rounded-full bg-black/65 border border-white/15 text-[10px] text-[#fc826c]"
+                    className="px-2 py-0.5 rounded-full bg-black/70 text-[10px] text-[#fc826c]"
                     style={{ fontFamily: "var(--font-ed-mono), monospace" }}
                   >
                     {card.duration}
                   </span>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
 
-        {/* International Partners Strip */}
-        <div className="mt-14 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <p
-            className="text-xs uppercase tracking-[0.2em] text-[#9f9f9f] mb-6"
-            style={{ fontFamily: "var(--font-ed-mono), monospace" }}
-          >
-            Work with these international partners:
-          </p>
-          <div className="relative overflow-hidden py-2">
-            <div className="flex items-center gap-12 sm:gap-16 w-max ed-logos-marquee">
-              {[...PARTNER_LOGOS, ...PARTNER_LOGOS, ...PARTNER_LOGOS].map(
-                (logo, idx) => (
-                  <img
-                    key={`${logo}-${idx}`}
-                    src={logo}
-                    alt={`Partner ${idx + 1}`}
-                    className="h-6 sm:h-7 w-auto object-contain opacity-65 hover:opacity-100 transition-opacity"
-                  />
-                )
-              )}
+        {/* Left Hero Typography + Dual Pill CTAs */}
+        <div className="relative z-20 flex-1 flex items-center">
+          <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 pt-24 pb-10">
+            <div className="max-w-[560px]">
+              <p
+                className="text-xl sm:text-2xl lg:text-[32px] font-normal tracking-[0.04em] uppercase text-[#f18f75] mb-3 ed-word-up"
+                style={{ fontFamily: "var(--font-ed-display), sans-serif" }}
+              >
+                MATEO DIAZ
+              </p>
+
+              <h1
+                className="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-[-0.025em] leading-[1.12] text-white"
+                style={{ fontFamily: "var(--font-ed-display), sans-serif" }}
+              >
+                <span className="block ed-word-up" style={{ animationDelay: "60ms" }}>
+                  Transform Your
+                </span>
+                <span className="block ed-word-up" style={{ animationDelay: "140ms" }}>
+                  Raw Clips Into
+                </span>
+                <span className="block ed-word-up" style={{ animationDelay: "220ms" }}>
+                  Cinematic Video.
+                </span>
+              </h1>
+
+              {/* Dual Pill Buttons matching screenshot */}
+              <div
+                className="mt-9 flex flex-wrap items-center gap-4 ed-word-up"
+                style={{ animationDelay: "300ms" }}
+              >
+                <a
+                  href="#ed-pricing"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#e65734] hover:bg-[#ff6640] text-[#111111] text-sm sm:text-[15px] font-semibold transition-all shadow-[0_12px_30px_rgba(0,0,0,0.28)] hover:scale-[1.02]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Buy Template</span>
+                </a>
+
+                <a
+                  href="#ed-projects"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-[#111111] text-sm sm:text-[15px] font-semibold transition-all shadow-[0_12px_30px_rgba(0,0,0,0.25)] hover:scale-[1.02]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="14.31" y1="8" x2="20.05" y2="17.94" />
+                    <line x1="9.69" y1="8" x2="21.17" y2="8" />
+                    <line x1="7.38" y1="12" x2="13.12" y2="2.06" />
+                    <line x1="9.69" y1="16" x2="3.95" y2="6.06" />
+                    <line x1="14.31" y1="16" x2="2.83" y2="16" />
+                    <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
+                  </svg>
+                  <span>View Projects</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom International Partners Strip (Pinned inside Hero) */}
+        <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 pb-7 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 lg:max-w-[66%]">
+            <p className="text-xs sm:text-[13px] font-medium text-white/90 leading-snug shrink-0 sm:max-w-[145px]">
+              Work with these international partners:
+            </p>
+            <div
+              className="flex-1 overflow-hidden py-1"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+              }}
+            >
+              <div className="flex items-center gap-10 sm:gap-12 w-max ed-logos-marquee">
+                {[...PARTNER_LOGOS, ...PARTNER_LOGOS, ...PARTNER_LOGOS].map(
+                  (logo, idx) => (
+                    <img
+                      key={`${logo}-${idx}`}
+                      src={logo}
+                      alt={`Partner ${idx + 1}`}
+                      className="h-6 sm:h-7 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+                    />
+                  )
+                )}
+              </div>
             </div>
           </div>
         </div>
